@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import ConciergeBubble from "@/components/ConciergeBubble";
 import Preview from "@/components/Preview";
 import { getSiteSettings } from "@/lib/contentful";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Gotham (the original site's face) is licensed; Montserrat is the closest open match.
@@ -13,7 +14,7 @@ const sans = Montserrat({ variable: "--font-sans", subsets: ["latin"], weight: [
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettings();
-  return { title: { template: `%s | ${s?.fields.siteName || "UChicago Medicine"}`, default: s?.fields.siteName || "UChicago Medicine" } };
+  return { metadataBase: new URL(SITE_URL), title: { template: `%s | ${s?.fields.siteName || "UChicago Medicine"}`, default: s?.fields.siteName || "UChicago Medicine" } };
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -21,6 +22,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={sans.variable}>
       <body>
+        <link rel="ard" href="/.well-known/ard.json" />
         <Suspense><Preview /></Suspense>
         {settings && <Header settings={settings} />}
         <main id="main">{children}</main>

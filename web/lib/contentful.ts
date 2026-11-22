@@ -78,6 +78,22 @@ export async function getAllSlugs(contentType: "physician" | "location" | "page"
   return items.map((i) => i.fields.slug);
 }
 
+/** Lightweight lists for llms.txt. */
+export async function getLlmsIndex() {
+  "use cache";
+  tag();
+  const [settings, docs, locs] = await Promise.all([
+    getSiteSettings(),
+    entries<Physician>({ content_type: "physician", order: "fields.lastName", limit: 1000, include: 1, select: "fields.name,fields.slug,fields.specialties" }),
+    entries<Location>({ content_type: "location", order: "fields.name", limit: 1000, select: "fields.name,fields.slug,fields.city" }),
+  ]);
+  return {
+    siteName: settings?.fields.siteName || "UChicago Medicine",
+    physicians: docs.items.map((p) => ({ name: p.fields.name, slug: p.fields.slug, specialties: p.fields.specialties?.map((s) => s.fields.name).join(", ") })),
+    locations: locs.items.map((l) => ({ name: l.fields.name, slug: l.fields.slug, city: l.fields.city })),
+  };
+}
+
 // ---- select options (driven by content + content model) ----
 export async function getFilterOptions() {
   "use cache";
