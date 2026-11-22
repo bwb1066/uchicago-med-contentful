@@ -1,0 +1,16 @@
+{
+  "name": "uchicago-med-contentful",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "node scrape/scrape.mjs",
+    "model": "node contentful/push-model.mjs",
+    "build-content": "node contentful/build-content.mjs",
+    "push-content": "node contentful/push-content.mjs"
+  },
+  "devDependencies": {
+    "contentful-management": "^12.21.0",
+    "dotenv": "^18.0.10",
+    "node-html-parser": "^9.0.7"
+  }
+}

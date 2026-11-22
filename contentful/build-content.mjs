@@ -1,0 +1,354 @@
+#!/usr/bin/env node
+/*
+ * Transform scraped page data (content/raw) + nav files (reference/) into
+ * Contentful entries and an asset list: content/build/{entries,assets}.json.
+ * IDs are deterministic so push-content.mjs can be re-run safely.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { parse } from 'node-html-parser';
+import { htmlToRichText } from './html-to-rich-text.mjs';
+import { LOCATION_TYPES } from './model.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const RAW = path.join(ROOT, 'content/raw');
+const OUT = path.join(ROOT, 'content/build');
+const ORIGIN = 'https://www.uchicagomedicine.org';
+fs.mkdirSync(OUT, { recursive: true });
+
+const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const manifest = readJson(path.join(ROOT, 'content/assets/manifest.json'));
+const bySource = new Map(manifest.map((m) => [m.sourceUrl, m]));
+
+const hash = (s, n = 10) => crypto.createHash('sha1').update(s).digest('hex').slice(0, n);
+const makeId = (prefix, key) => {
+  const clean = String(key).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const id = `${prefix}-${clean}`;
+  return id.length <= 64 ? id : `${id.slice(0, 52)}-${hash(id)}`;
+};
+const L = (v) => (v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length) ? undefined : { 'en-US': v });
+const link = (id, linkType = 'Entry') => ({ sys: { type: 'Link', linkType, id } });
+const val = (f) => (typeof f?.value === 'string' ? f.value.trim() : f?.value);
+
+const entries = new Map(); // id -> { contentType, fields }
+function entry(contentType, id, fields) {
+  const clean = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, L(v)]).filter(([, v]) => v));
+  entries.set(id, { id, contentType, fields: clean });
+  return link(id);
+}
+
+// ---- assets ----
+const usedAssets = new Map(); // id -> asset record
+function assetFor(src, fallbackAlt = '') {
+  if (!src) return null;
+  const m = bySource.get(src.split('?')[0]);
+  if (!m) return null;
+  const id = `img-${hash(m.sourceUrl, 16)}`;
+  if (!usedAssets.has(id)) {
+    usedAssets.set(id, {
+      id, file: m.file, contentType: m.contentType, sourceUrl: m.sourceUrl,
+      title: (m.alt || fallbackAlt || m.title).slice(0, 255),
+      description: m.alt || fallbackAlt || '',
+    });
+  }
+  return link(id, 'Asset');
+}
+// Specialty display name -> slug, filled as specialties are created (used by toReplicaQuery)
+const specialtySlugs = new Map();
+
+/*
+ * The source site's directory links use its Solr params (fq=c_specialties_sm:"X",
+ * c_location_types_sm, c_city_s, distance=ZIP). Rewrite them to the replica's
+ * own filters (specialty, type, city, near) so menu links actually filter.
+ */
+function toReplicaQuery(url) {
+  if (!/^\/find-a-(physician|location)$/.test(url.pathname)) return url.search;
+  const out = new URLSearchParams();
+  const fq = url.searchParams.get('fq');
+  const m = fq?.match(/^(c_specialties_sm|c_location_types_sm|c_city_s):"?([^"]+)"?$/);
+  if (m) {
+    const value = m[2].replace(/\+/g, ' ');
+    if (m[1] === 'c_specialties_sm') out.set('specialty', specialtySlugs.get(value) || '');
+    if (m[1] === 'c_location_types_sm') out.set('type', value);
+    if (m[1] === 'c_city_s') out.set('city', value);
+  }
+  if (url.searchParams.get('distance')) out.set('near', url.searchParams.get('distance'));
+  for (const [k, v] of [...out]) if (!v) out.delete(k);
+  const q = out.toString();
+  return q ? `?${q}` : '';
+}
+
+const resolveUrl = (u) => {
+  if (/^(mailto|tel):/.test(u)) return u;
+  try {
+    const url = new URL(u, ORIGIN);
+    return url.origin === ORIGIN ? url.pathname + toReplicaQuery(url) + url.hash : url.href;
+  } catch { return u; }
+};
+const rich = (html, alt) => htmlToRichText(html, {
+  resolveUrl,
+  resolveAsset: (src) => assetFor(src ? new URL(src, ORIGIN).href : null, alt)?.sys.id,
+});
+
+// ---- navigation (from extract-site-nav files) ----
+// Per-link display hints from the source header data: icon "user" renders as the
+// header CTA button (MyChart), styleClass "Comer" as the highlighted eyebrow link.
+const NAV_STYLE = new Map();
+(function walk(o) {
+  if (!o || typeof o !== 'object') return;
+  if (o.linkItem?.text && o.linkIcon !== undefined) {
+    const icon = o.linkIcon?.targetItem?.value?.value;
+    const variant = icon === 'user' ? 'button' : o.styleClass?.value ? 'highlight' : undefined;
+    if (icon || variant) NAV_STYLE.set(o.linkItem.text.trim(), { icon, variant });
+  }
+  Object.values(o).forEach(walk);
+})(readJson(path.join(RAW, 'home.json')));
+
+function navFromFile(file, id, name, { skipGroups = [] } = {}) {
+  const html = fs.readFileSync(path.join(ROOT, 'reference', file), 'utf8');
+  const top = parse(html).querySelector('body > ul');
+  let n = 0;
+  const walk = (ul, trail) => ul.childNodes.filter((c) => c.rawTagName === 'li').map((li) => {
+    const a = li.childNodes.find((c) => c.rawTagName === 'a');
+    const label = (a ? a.text : li.childNodes.filter((c) => c.nodeType === 3).map((c) => c.text).join('')).replace(/\s+/g, ' ').trim()
+      .replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+    if (skipGroups.includes(label)) return null;
+    const sub = li.childNodes.find((c) => c.rawTagName === 'ul');
+    n += 1;
+    const itemId = makeId('nav', `${id}-${trail}-${n}-${label}`);
+    const style = NAV_STYLE.get(label) || {};
+    return entry('navItem', itemId, {
+      label,
+      url: a ? resolveUrl(a.getAttribute('href')) : undefined,
+      variant: style.variant,
+      icon: style.icon,
+      children: sub ? walk(sub, `${trail}${n}.`).filter(Boolean) : undefined,
+    });
+  }).filter(Boolean);
+  return entry('navigation', id, { internalName: name, items: walk(top, '') });
+}
+
+// ---- specialties ----
+const specialties = new Map(); // slug -> link
+const MENU_SPECIALTIES = new Set(['Family Medicine', 'Internal Medicine', 'Pediatrics', 'Hematology and Oncology (Cancer)',
+  'Cardiology (Heart Care)', 'Endocrinology', 'Gastroenterology', 'Neurology', 'Neurosurgery',
+  'Obstetrics and Gynecology (OB/GYN)', 'Orthopaedic Surgery', 'Otolaryngology (ENT)', 'Transplant', 'Vascular Surgery', 'Primary Care']);
+function specialty(tag) {
+  const name = val(tag.fields?.['Tag Display Name']) || tag.displayName || tag.name;
+  const slug = makeId('x', tag.name).slice(2);
+  specialtySlugs.set(name, slug);
+  if (!specialties.has(slug)) {
+    specialties.set(slug, entry('specialty', makeId('spec', slug), {
+      name, slug, serviceUrl: tag.fields?.['Service Link']?.url ? resolveUrl(tag.fields['Service Link'].url) : undefined,
+      featured: MENU_SPECIALTIES.has(name),
+    }));
+  }
+  return specialties.get(slug);
+}
+
+// ---- locations ----
+const locationIds = new Map(); // url path -> link
+const cities = new Set();
+for (const f of fs.readdirSync(path.join(RAW, 'locations')).sort()) {
+  const r = readJson(path.join(RAW, 'locations', f)).route.fields;
+  const slug = f.replace(/\.json$/, '');
+  const name = val(r['Location Title']) || slug;
+  const types = (r['Location Types'] || []).map((t) => val(t.fields?.['Tag Display Name'])).filter((t) => LOCATION_TYPES.includes(t));
+  const lat = parseFloat(val(r.Latitude)); const lon = parseFloat(val(r.Longitude));
+  if (val(r.City)) cities.add(val(r.City));
+  const gallery = (r['Location Images'] || []).map((img) => assetFor(img.url, val(img.fields?.Alt) || name)).filter(Boolean);
+  const lnk = entry('location', makeId('loc', slug), {
+    name,
+    slug,
+    summary: val(r['Abstract Text']) || val(r['Meta Description']),
+    image: assetFor(r['Location Image']?.value?.src, name) || gallery[0],
+    gallery,
+    locationTypes: types,
+    services: (r.Services || []).map(specialty),
+    address1: val(r['Address 1']),
+    address2: val(r['Address 2']),
+    city: val(r.City),
+    state: val(r.State),
+    zip: val(r['Zip Code']),
+    geo: Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : undefined,
+    phone: val(r['Phone Number']),
+    hours: val(r['Hours of Operation']) || (val(r['Location Hours']) || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+    body: rich(val(r['Body Content']), name),
+  });
+  locationIds.set(`/find-a-location/${slug}`, lnk);
+}
+
+// ---- physicians ----
+const GENDERS = ['Female', 'Male', 'Nonbinary'];
+for (const f of fs.readdirSync(path.join(RAW, 'physicians')).sort()) {
+  const r = readJson(path.join(RAW, 'physicians', f)).route.fields;
+  const slug = f.replace(/\.json$/, '');
+  const first = val(r['First Name']); const last = val(r['Last Name']); const deg = val(r.Degrees);
+  const name = [first, val(r['Middle Name']), last].filter(Boolean).join(' ') + (deg ? `, ${deg}` : '');
+  const loc = (x) => x && locationIds.get(new URL(x.url, ORIGIN).pathname);
+  const gender = r.Gender?.fields?.Text?.value;
+  entry('physician', makeId('phys', slug), {
+    name,
+    slug,
+    firstName: first,
+    lastName: last,
+    degrees: deg,
+    academicTitle: val(r['Academic Title']),
+    photo: assetFor(r['Profile Image']?.value?.src, `${name} headshot`),
+    specialties: (r.Specialties || []).map(specialty),
+    clinicalInterests: (r['Clinical Interests'] || []).map((t) => val(t.fields?.['Tag Display Name']) || t.name).slice(0, 1000),
+    primaryLocation: loc(r['Primary Location']),
+    otherLocations: (r['Other Locations'] || []).map(loc).filter(Boolean),
+    phone: val(r['Phone Number']),
+    acceptingNewPatients: !!val(r['Accepting New Patients']),
+    onlineScheduling: !!val(r['Enabled for Online Scheduling']) && !val(r['Disable Online Scheduling']),
+    pediatric: !!val(r['Pediatric Physician']),
+    gender: GENDERS.includes(gender) ? gender : 'Unspecified',
+    languages: (r['Languages Spoken'] || []).map((t) => val(t.fields?.['Tag Display Name']) || t.name),
+    bio: rich(val(r.Bio), name),
+    medicalEducation: val(r['Medical Education'])?.slice(0, 255),
+    residency: val(r.Residency)?.slice(0, 255),
+    fellowship: val(r.Fellowship)?.slice(0, 255),
+    boardCertifications: (val(r['Board Certifications']) || '').replace(/<[^>]+>/g, '\n').replace(/\n{2,}/g, '\n').trim(),
+  });
+}
+
+// ---- forms ----
+const field = (id, label, name, type, extra = {}) => entry('formField', `field-${id}`, { label, name, type, ...extra });
+const physicianSearch = entry('form', 'form-physician-search', {
+  internalName: 'Homepage: Find a Doctor', title: 'Find a Doctor', kind: 'physician-search',
+  fields: [
+    field('doctor-q', 'Search doctors', 'q', 'search', { placeholder: 'Name, specialty or condition' }),
+    field('near', 'Located near', 'near', 'text', { placeholder: 'Located near: City or ZIP' }),
+  ],
+  submitLabel: 'Find', resultsPath: '/find-a-physician', viewAllLabel: 'View All Doctors',
+});
+const locationSearch = entry('form', 'form-location-search', {
+  internalName: 'Homepage: Find a Location', title: 'Find a Location', kind: 'location-search',
+  fields: [
+    field('location-q', 'Search locations', 'q', 'search', { placeholder: 'Location or specialty' }),
+    link('field-near'),
+  ],
+  submitLabel: 'Find', resultsPath: '/find-a-location', viewAllLabel: 'View All Locations',
+});
+const physicianFilters = entry('form', 'form-physician-filters', {
+  internalName: 'Find a Doctor: filters', title: 'Find a Doctor', kind: 'physician-search',
+  fields: [
+    field('doctor-q-full', 'Name, specialty or condition', 'q', 'search', { placeholder: 'Name, specialty or condition' }),
+    field('specialty', 'Specialty', 'specialty', 'select', { optionsSource: 'specialties' }),
+    field('city', 'City', 'city', 'select', { optionsSource: 'cities' }),
+    field('online', 'Online scheduling available', 'online', 'checkbox'),
+  ],
+  submitLabel: 'Search Doctors', resultsPath: '/find-a-physician',
+});
+const locationFilters = entry('form', 'form-location-filters', {
+  internalName: 'Find a Location: filters', title: 'Find a Location', kind: 'location-search',
+  fields: [
+    field('location-q-full', 'Location or specialty', 'q', 'search', { placeholder: 'Location or specialty' }),
+    field('location-type', 'Type of care', 'type', 'select', { optionsSource: 'locationTypes' }),
+    link('field-city'),
+  ],
+  submitLabel: 'Search Locations', resultsPath: '/find-a-location',
+});
+const newsletter = entry('form', 'form-newsletter', {
+  internalName: 'Footer: Newsletter signup', title: 'Sign up for our newsletter', kind: 'submission',
+  fields: [field('email', 'Email Address', 'email', 'email', { placeholder: 'Email Address', required: true })],
+  submitLabel: 'Subscribe',
+  successMessage: 'Thanks for subscribing! Watch your inbox for health tips and news from UChicago Medicine.',
+});
+
+const siteSearch = entry('form', 'form-site-search', {
+  internalName: 'Header: Site search', title: 'Search', kind: 'site-search',
+  fields: [field('site-q', 'Search', 'q', 'search', { placeholder: 'Search' })],
+  submitLabel: 'Search', resultsPath: '/search',
+});
+
+// ---- homepage ----
+const home = readJson(path.join(RAW, 'home.json'));
+const comps = [];
+(function walk(o) { if (o && typeof o === 'object') { if (o.componentName) comps.push(o); Object.values(o).forEach(walk); } })(home);
+const heroData = comps.find((c) => c.componentName === 'HomepageHero').fields.data.item;
+const slide = heroData.carouselSlides.targetItems[0];
+const hero = entry('hero', 'hero-home', {
+  headline: slide.headerLink.text,
+  headlineUrl: slide.headerLink.url,
+  image: assetFor(slide.carouselSlideImage.src, slide.carouselSlideImage.alt),
+  ctaLabel: slide.popupLink.text,
+  ctaUrl: slide.popupLink.url,
+  theme: 'dark',
+  searchHeading: 'Find care near you',
+  searchForms: [physicianSearch, locationSearch],
+});
+const spot = comps.filter((c) => c.componentName === 'MultiSpotlight').map((c) => ({ c, item: c.fields?.data?.item })).find((x) => x.item);
+const grid = entry('cardGrid', 'grid-home-care', {
+  title: val(spot.item.titleText),
+  subtitle: val(spot.item.subtitleText),
+  columns: '2',
+  background: 'gray',
+  cards: spot.item.spotlightItems.targetItems.map((s, i) => {
+    const l = s.links.targetItems[0];
+    return entry('card', `card-home-${i + 1}`, {
+      heading: val(s.headingText),
+      image: assetFor(s.spotlightImage.src, s.spotlightImage.alt),
+      linkLabel: l?.linkItem?.text || val(l?.pageNavigationTitle),
+      linkUrl: resolveUrl(l?.linkItem?.url || l?.url?.path || '/'),
+    });
+  }),
+});
+const meta = (file) => readJson(path.join(RAW, file)).route.fields;
+const hm = meta('home.json');
+entry('page', 'page-home', {
+  title: 'Home', slug: 'home', seoTitle: val(hm['Meta Title']), seoDescription: val(hm['Meta Description']), sections: [hero, grid],
+});
+const pm = meta('find-a-physician.json');
+entry('page', 'page-find-a-physician', {
+  title: val(pm['Headline Text']) || 'Find a Doctor', slug: 'find-a-physician',
+  seoTitle: val(pm['Meta Title']), seoDescription: val(pm['Meta Description']),
+  sections: [entry('directorySearch', 'search-physicians', {
+    title: val(pm['Headline Text']) || 'Find a Doctor or Specialist', intro: val(pm['Meta Description']),
+    directory: 'physicians', form: physicianFilters, pageSize: 12,
+  })],
+});
+const lm = meta('find-a-location.json');
+entry('page', 'page-find-a-location', {
+  title: 'Find a Location', slug: 'find-a-location',
+  seoTitle: val(lm['Meta Title']), seoDescription: val(lm['Meta Description']),
+  sections: [entry('directorySearch', 'search-locations', {
+    title: 'Find a Location', intro: val(lm['Meta Description']),
+    directory: 'locations', form: locationFilters, pageSize: 12,
+  })],
+});
+
+entry('page', 'page-search', {
+  title: 'Search', slug: 'search', seoTitle: 'Search',
+  sections: [entry('directorySearch', 'search-all', {
+    title: 'Search Results', directory: 'all', form: siteSearch, pageSize: 6,
+  })],
+});
+
+// ---- site settings ----
+const logo = manifest.find((m) => m.file === 'ucm-logo-horizontal.png');
+const badges = manifest.filter((m) => /usnwr-badge|image-37/.test(m.file));
+entry('siteSettings', 'site-settings', {
+  siteName: 'UChicago Medicine',
+  logo: assetFor(logo?.sourceUrl, 'UChicago Medicine'),
+  utilityNav: navFromFile('utility-nav.html', 'nav-utility', 'Utility nav'),
+  primaryNav: navFromFile('primary-nav.html', 'nav-primary', 'Primary nav (mega menu)'),
+  footerNav: navFromFile('footer-nav.html', 'nav-footer', 'Footer nav', { skipGroups: ['Contact'] }),
+  appointmentPhone: '1-888-824-0200',
+  address: 'The University of Chicago Medicine\n5841 S. Maryland Avenue\nChicago, IL 60637',
+  mainPhone: '773-702-1000',
+  awardBadges: badges.map((b, i) => assetFor(b.sourceUrl, i ? 'USNWR Regional Hospital Badge' : 'U.S. News & World Report Best Hospitals badge')),
+  newsletterForm: newsletter,
+  searchForm: siteSearch,
+  copyright: '© 2026 The University of Chicago Medical Center. All rights reserved.',
+  conciergeSiteKey: 'uchicago-medicine',
+});
+
+const out = [...entries.values()];
+fs.writeFileSync(path.join(OUT, 'entries.json'), JSON.stringify(out, null, 1));
+fs.writeFileSync(path.join(OUT, 'assets.json'), JSON.stringify([...usedAssets.values()], null, 1));
+const counts = out.reduce((a, e) => ({ ...a, [e.contentType]: (a[e.contentType] || 0) + 1 }), {});
+console.log(counts);
+console.log(`entries: ${out.length}, assets: ${usedAssets.size}, cities: ${cities.size}`);

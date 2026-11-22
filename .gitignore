@@ -1,0 +1,13 @@
+# secrets (Contentful tokens, Vercel)
+.env*
+.vercel
+
+# deps / builds
+node_modules
+.next
+*.tsbuildinfo
+next-env.d.ts
+
+# scraped source data: regenerate with `npm run scrape`
+content/raw
+content/assets

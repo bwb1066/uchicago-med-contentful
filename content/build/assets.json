@@ -1,0 +1,978 @@
+[
+ {
+  "id": "img-e5f1b550a9f59cd9",
+  "file": "amita-saint-joseph-outpt-2-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/amita-saint-joseph-outpt-2-666x412.jpg",
+  "title": "AMITA Saint Joseph Hospital Outpatient Center side view",
+  "description": "AMITA Saint Joseph Hospital Outpatient Center side view"
+ },
+ {
+  "id": "img-82e086d537e98f34",
+  "file": "amita-saint-joseph-outpt-1-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/amita-saint-joseph-outpt-1-666x412.jpg",
+  "title": "AMITA Saint Joseph Hospital Outpatient Center",
+  "description": "AMITA Saint Joseph Hospital Outpatient Center"
+ },
+ {
+  "id": "img-87c94ae3e594ae8c",
+  "file": "hyde-park-adult-emergency-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/hyde-park-adult-emergency-location-666x412.jpg",
+  "title": "UChicago Medicine Adult Emergency - Hyde Park",
+  "description": "UChicago Medicine Adult Emergency - Hyde Park"
+ },
+ {
+  "id": "img-376d26d815f10ad1",
+  "file": "ah-bolingbrook-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/ah_bolingbrook-666x412.jpg",
+  "title": "Bolingbrook Hospital",
+  "description": "Bolingbrook Hospital"
+ },
+ {
+  "id": "img-2052bcb982dd9e1a",
+  "file": "glenoaks-ah-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/glenoaks_ah_666x412.jpg",
+  "title": "GlenOaks Hospital",
+  "description": "GlenOaks Hospital"
+ },
+ {
+  "id": "img-73ab7549b7fc90d9",
+  "file": "ah-hinsdale-cancer-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/ah-hinsdale-cancer-location-666x412.jpg",
+  "title": "UChicago Medicine AdventHealth Cancer Institute - Hinsdale ",
+  "description": "UChicago Medicine AdventHealth Cancer Institute - Hinsdale "
+ },
+ {
+  "id": "img-48cc08c1076f9f40",
+  "file": "hinsdale-ah-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/hinsdale_ah_666x412.jpg",
+  "title": "Hinsdale Hospital",
+  "description": "Hinsdale Hospital"
+ },
+ {
+  "id": "img-1ccd1ebffe850426",
+  "file": "la-grange-ah-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/la_grange_ah_666x412.jpg",
+  "title": "La Grange Hospital",
+  "description": "La Grange Hospital"
+ },
+ {
+  "id": "img-c58030e5be0c905b",
+  "file": "flossmoor-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/flossmoor-location-666x412.jpg",
+  "title": "UChicago Medicine at Ingalls - Flossmoor",
+  "description": "UChicago Medicine at Ingalls - Flossmoor"
+ },
+ {
+  "id": "img-bb91c303e6f72c9c",
+  "file": "ingalls-memorial-new-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/ingalls-memorial-new-666x412.jpg",
+  "title": "UChicago Medicine Ingalls Memorial Hospital",
+  "description": "UChicago Medicine Ingalls Memorial Hospital"
+ },
+ {
+  "id": "img-1f546ee084a1417f",
+  "file": "ingalls-outpatient-new-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/ingalls-outpatient-new-666x412.jpg",
+  "title": "Ingalls Outpatient Center - Harvey",
+  "description": "Ingalls Outpatient Center - Harvey"
+ },
+ {
+  "id": "img-287f8bd704c1879f",
+  "file": "tinley-park-666x412-v2.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/tinley-park-666x412-v2.jpg",
+  "title": "Tinley Park",
+  "description": "Tinley Park"
+ },
+ {
+  "id": "img-b68c96cd1ad8e15d",
+  "file": "methodist-merrillville-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/methodist-merrillville-666x412.jpg",
+  "title": "UChicago Medicine Cardiology at Methodist Hospital Merrillville",
+  "description": "UChicago Medicine Cardiology at Methodist Hospital Merrillville"
+ },
+ {
+  "id": "img-3766324e1868ca84",
+  "file": "evanston-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/evanston-location-666x412.jpg",
+  "title": "UChicago Medicine at NorthShore University HealthSystem - Evanston",
+  "description": "UChicago Medicine at NorthShore University HealthSystem - Evanston"
+ },
+ {
+  "id": "img-425af97a4d4e9a6f",
+  "file": "evanston-location2-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/evanston-location2-666x412.jpg",
+  "title": "UChicago Medicine at NorthShore University HealthSystem - Evanston",
+  "description": "UChicago Medicine at NorthShore University HealthSystem - Evanston"
+ },
+ {
+  "id": "img-170d7f3d3605f1ab",
+  "file": "prairie-heart-institute-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/prairie-heart-institute-666x412.jpg",
+  "title": "Prairie Heart Institute",
+  "description": "Prairie Heart Institute"
+ },
+ {
+  "id": "img-b24f96e95629ff30",
+  "file": "silver-cross-center-for-womens-health-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/silver-cross-center-for-womens-health-666x412.jpg",
+  "title": "Women's Health at Silver Cross Hospital - New Lenox",
+  "description": "Women's Health at Silver Cross Hospital - New Lenox"
+ },
+ {
+  "id": "img-2a744143d753672d",
+  "file": "silver-cross-center-for-womens-health-nursery-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/silver-cross-center-for-womens-health-nursery-666x412.jpg",
+  "title": "Women's Health at Silver Cross Hospital - New Lenox",
+  "description": "Women's Health at Silver Cross Hospital - New Lenox"
+ },
+ {
+  "id": "img-07891c638c807d3a",
+  "file": "silver-cross-center-for-womens-health-delivery-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/silver-cross-center-for-womens-health-delivery-666x412.jpg",
+  "title": "Women's Health at Silver Cross Hospital - New Lenox",
+  "description": "Women's Health at Silver Cross Hospital - New Lenox"
+ },
+ {
+  "id": "img-f1ea99efe0e5e5f0",
+  "file": "silver-cross-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/silver-cross-location-666x412.jpg",
+  "title": "UChicago Medicine at Silver Cross Hospital - New Lenox",
+  "description": "UChicago Medicine at Silver Cross Hospital - New Lenox"
+ },
+ {
+  "id": "img-2a0493df292f992d",
+  "file": "chesterton-cancer-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/chesterton-cancer-666x412.jpg",
+  "title": "Chesterton Cancer",
+  "description": "Chesterton Cancer"
+ },
+ {
+  "id": "img-e29dadd8a8f56db1",
+  "file": "valparaiso-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/valparaiso-666x412.jpg",
+  "title": "UChicago Medicine Cancer Care Center at Valparaiso, Indiana",
+  "description": "UChicago Medicine Cancer Care Center at Valparaiso, Indiana"
+ },
+ {
+  "id": "img-9dbbb1e9385b2b4c",
+  "file": "hyde-park-center-for-care-location-1-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/hyde-park-center-for-care-location-1-666x412.jpg",
+  "title": "UChicago Medicine Center for Care and Discovery - Hyde Park",
+  "description": "UChicago Medicine Center for Care and Discovery - Hyde Park"
+ },
+ {
+  "id": "img-a5b3da63eb6afb2d",
+  "file": "hyde-park-center-for-care-location-2-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/hyde-park-center-for-care-location-2-666x412.jpg",
+  "title": "UChicago Medicine Center for Care and Discovery - Hyde Park",
+  "description": "UChicago Medicine Center for Care and Discovery - Hyde Park"
+ },
+ {
+  "id": "img-3e9a9d1b4173ef3e",
+  "file": "silver-cross-orland-park-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/silver-cross-orland-park-location-666x412.jpg",
+  "title": "Exterior photo of UChicago Medicine Comprehensive Cancer Center at Silver Cross Orland Park",
+  "description": "Exterior photo of UChicago Medicine Comprehensive Cancer Center at Silver Cross Orland Park"
+ },
+ {
+  "id": "img-b351527dbfc0b892",
+  "file": "cottage-grove-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/cottage-grove-666x412.jpg",
+  "title": "Cottage Grove",
+  "description": "Cottage Grove"
+ },
+ {
+  "id": "img-5805da29ea70df0b",
+  "file": "crown-point-666x412-new.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/crown-point-666x412-new.jpg",
+  "title": "UChicago Medicine Crown Point",
+  "description": "UChicago Medicine Crown Point"
+ },
+ {
+  "id": "img-26bf84ff0f836e0e",
+  "file": "dearborn-station-exterior-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/dearborn-station-exterior-666x412.jpg",
+  "title": "Dearborn Station",
+  "description": "Dearborn Station"
+ },
+ {
+  "id": "img-63555d46de66ef06",
+  "file": "dcam-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/dcam-location-666x412.jpg",
+  "title": "UChicago Medicine Duchossois Center for Advanced Medicine - Hyde Park",
+  "description": "UChicago Medicine Duchossois Center for Advanced Medicine - Hyde Park"
+ },
+ {
+  "id": "img-5191d56a09400e2f",
+  "file": "fbc-harvey-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/fbc-harvey-location-666x412.jpg",
+  "title": "Mom kisses newborn",
+  "description": "Mom kisses newborn"
+ },
+ {
+  "id": "img-645f9ecc82999e2c",
+  "file": "fbc-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/fbc-location-666x412.jpg",
+  "title": "UChicago Medicine Family Birth Center - Hyde Park",
+  "description": "UChicago Medicine Family Birth Center - Hyde Park"
+ },
+ {
+  "id": "img-d995e271c81fc4d3",
+  "file": "hinsdale-new-location-1664x934.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/hinsdale-new-location-1664x934.jpg",
+  "title": "UChicago Medicine Hinsdale",
+  "description": "UChicago Medicine Hinsdale"
+ },
+ {
+  "id": "img-71c832d6414c6461",
+  "file": "kendwood-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/kendwood-666x412.jpg",
+  "title": "Kenwood",
+  "description": "Kenwood"
+ },
+ {
+  "id": "img-2cb2142eaf393d6c",
+  "file": "beverly-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/beverly-location-666x412.jpg",
+  "title": "UChicago Medicine Medical Group Beverly location image",
+  "description": "UChicago Medicine Medical Group Beverly location image"
+ },
+ {
+  "id": "img-f30ebbaed8616416",
+  "file": "homewood-1440x545.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/homewood-1440x545.jpg",
+  "title": "Homewood",
+  "description": "Homewood"
+ },
+ {
+  "id": "img-be82795281843ddf",
+  "file": "homewood-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/homewood-location-666x412.jpg",
+  "title": "Homewood location",
+  "description": "Homewood location"
+ },
+ {
+  "id": "img-03cf5991a802ed1f",
+  "file": "lansing-exterior-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/lansing-exterior-666x412.jpg",
+  "title": "UChicago Medicine Medical Group – Lansing",
+  "description": "UChicago Medicine Medical Group – Lansing"
+ },
+ {
+  "id": "img-2e412af72ae68508",
+  "file": "south-holland-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/south-holland-location-666x412.jpg",
+  "title": "UChicago Medicine Medical Group South Holland location image",
+  "description": "UChicago Medicine Medical Group South Holland location image"
+ },
+ {
+  "id": "img-c26524ab1252262d",
+  "file": "mitchell-location-1-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/mitchell-location-1-666x412.jpg",
+  "title": "UChicago Medicine Mitchell Hospital - Hyde Park",
+  "description": "UChicago Medicine Mitchell Hospital - Hyde Park"
+ },
+ {
+  "id": "img-e4da312351a5cabc",
+  "file": "mitchell-location-2-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/mitchell-location-2-666x412.jpg",
+  "title": "UChicago Medicine Mitchell Hospital - Hyde Park",
+  "description": "UChicago Medicine Mitchell Hospital - Hyde Park"
+ },
+ {
+  "id": "img-aa0553f2f971403d",
+  "file": "mitchell-location-3-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/mitchell-location-3-666x412.jpg",
+  "title": "UChicago Medicine Mitchell Hospital - Hyde Park",
+  "description": "UChicago Medicine Mitchell Hospital - Hyde Park"
+ },
+ {
+  "id": "img-05cd1fea58c35f69",
+  "file": "northbrook-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/northbrook-666x412.jpg",
+  "title": "UChicago Medicine Northbrook",
+  "description": "UChicago Medicine Northbrook"
+ },
+ {
+  "id": "img-37ca0599026d0a5b",
+  "file": "orland-park-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/orland-park-location-666x412.jpg",
+  "title": "UChicago Medicine - Orland Park",
+  "description": "UChicago Medicine - Orland Park"
+ },
+ {
+  "id": "img-52d24af580275743",
+  "file": "msk-la-grange-stock-location-1328x824.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/msk-la-grange-stock-location-1328x824.jpg",
+  "title": "Cropped image of female physiotherapist examining male patients wrist in clinic",
+  "description": "Cropped image of female physiotherapist examining male patients wrist in clinic"
+ },
+ {
+  "id": "img-8f3cb9f6ead9e56c",
+  "file": "calumet-city-666x412-v2.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/calumet-city-666x412-v2.jpg",
+  "title": "Calumet City",
+  "description": "Calumet City"
+ },
+ {
+  "id": "img-576ea35d4fb1b61c",
+  "file": "calumet-city-location2-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/calumet-city-location2-666x412.jpg",
+  "title": "UChicago Medicine Primary Care at Ingalls - Calumet City",
+  "description": "UChicago Medicine Primary Care at Ingalls - Calumet City"
+ },
+ {
+  "id": "img-8663e28230bd25ce",
+  "file": "river-forest-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/river-forest-location-666x412.jpg",
+  "title": "UChicago Medicine Rehabilitation and Sports Medicine at West Suburban Medical Center - River Forest",
+  "description": "UChicago Medicine Rehabilitation and Sports Medicine at West Suburban Medical Center - River Forest"
+ },
+ {
+  "id": "img-cc864f8912534f68",
+  "file": "river-forest-location2-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/river-forest-location2-666x412.jpg",
+  "title": "UChicago Medicine Rehabilitation and Sports Medicine at West Suburban Medical Center - River Forest",
+  "description": "UChicago Medicine Rehabilitation and Sports Medicine at West Suburban Medical Center - River Forest"
+ },
+ {
+  "id": "img-d26c0e24b6f845cf",
+  "file": "river-forest-location3-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/river-forest-location3-666x412.jpg",
+  "title": "UChicago Medicine Rehabilitation and Sports Medicine at West Suburban Medical Center - River Forest",
+  "description": "UChicago Medicine Rehabilitation and Sports Medicine at West Suburban Medical Center - River Forest"
+ },
+ {
+  "id": "img-033b4b2f160209c1",
+  "file": "beverly-therapy-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/beverly-therapy-666x412.jpg",
+  "title": "UChicago Medicine Therapy – Beverly",
+  "description": "UChicago Medicine Therapy – Beverly"
+ },
+ {
+  "id": "img-ec3817914429b68e",
+  "file": "river-east-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/river-east-location-666x412.jpg",
+  "title": "UChicago Medicine River East",
+  "description": "UChicago Medicine River East"
+ },
+ {
+  "id": "img-65637fcb6fe9824c",
+  "file": "south-shore-senior-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/south-shore-senior-location-666x412.jpg",
+  "title": "UChicago Medicine South Shore Senior Center",
+  "description": "UChicago Medicine South Shore Senior Center"
+ },
+ {
+  "id": "img-289ad7c5eaafea9c",
+  "file": "south-shore-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/south-shore-location-666x412.jpg",
+  "title": "UChicago Medicine Senior Care - South Shore",
+  "description": "UChicago Medicine Senior Care - South Shore"
+ },
+ {
+  "id": "img-c82e4b678894060e",
+  "file": "south-shore-location2-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/south-shore-location2-666x412.jpg",
+  "title": "UChicago Medicine Senior Care - South Shore",
+  "description": "UChicago Medicine Senior Care - South Shore"
+ },
+ {
+  "id": "img-50e15fdff6f53928",
+  "file": "south-loop-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/south-loop-location-666x412.jpg",
+  "title": "UChicago Medicine - South Loop",
+  "description": "UChicago Medicine - South Loop"
+ },
+ {
+  "id": "img-2cffc33f23da22c4",
+  "file": "hinsdale-transplant-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/hinsdale-transplant-666x412.jpg",
+  "title": "UChicago Medicine Transplant Hinsdale",
+  "description": "UChicago Medicine Transplant Hinsdale"
+ },
+ {
+  "id": "img-5b4fce924bc994d6",
+  "file": "transplant-location-peoria-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/transplant-location-peoria-666x412.jpg",
+  "title": "peoria liver transplant evaluation location",
+  "description": "peoria liver transplant evaluation location"
+ },
+ {
+  "id": "img-9fe1f722177892d5",
+  "file": "munster-location-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/munster-location-666x412.jpg",
+  "title": "UChicago Medicine Urology - Munster",
+  "description": "UChicago Medicine Urology - Munster"
+ },
+ {
+  "id": "img-95bbd8a889fbc18c",
+  "file": "primary-care-valpo-666x412.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/locations/primary-care-valpo-666x412.jpg",
+  "title": "UChicago Medicine Valparaiso - Cumberland",
+  "description": "UChicago Medicine Valparaiso - Cumberland"
+ },
+ {
+  "id": "img-cc6e6c00fab22b3e",
+  "file": "entz-abigail-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/d-f/entz-abigail-mg-bio-522x694.jpg",
+  "title": "Abigail Entz",
+  "description": "Abigail Entz"
+ },
+ {
+  "id": "img-38364353ec9cf049",
+  "file": "nee-alexandra-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/m-o/nee-alexandra-bio-522x694.jpg",
+  "title": "Alexandra Nee",
+  "description": "Alexandra Nee"
+ },
+ {
+  "id": "img-3c9592ec5a404c49",
+  "file": "noveihed-alexandra-bio-1088x1446-nowm.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/m-o/noveihed-alexandra-bio-1088x1446-nowm.jpg",
+  "title": "Alexandra Noveihed",
+  "description": "Alexandra Noveihed"
+ },
+ {
+  "id": "img-83b285e72e737080",
+  "file": "dakroub-allie-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/d-f/dakroub-allie-bio-522x694.jpg",
+  "title": "Allie Bakroub",
+  "description": "Allie Bakroub"
+ },
+ {
+  "id": "img-2cb5b3bebc47a5f9",
+  "file": "hill-amirah-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/g-i/hill-amirah-mg-bio-522x694.jpg",
+  "title": "Amirah Hill",
+  "description": "Amirah Hill"
+ },
+ {
+  "id": "img-53674257c2e1c0f2",
+  "file": "putnam-andrew-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/p-r/putnam-andrew-mg-bio-522x694.jpg",
+  "title": "Andrew Putnam",
+  "description": "Andrew Putnam"
+ },
+ {
+  "id": "img-dc682cf773f59799",
+  "file": "varelas-antonios-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/v-z/varelas-antonios-bio-522x694.jpg",
+  "title": "Antonios Varelas",
+  "description": "Antonios Varelas"
+ },
+ {
+  "id": "img-bc15a5152ee66d6e",
+  "file": "bush-ashleigh-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/bush-ashleigh-mg-bio-522x694.jpg",
+  "title": "Ashleigh Bush",
+  "description": "Ashleigh Bush"
+ },
+ {
+  "id": "img-8c659e706e3aba92",
+  "file": "williamson-ashley-bio-261x347.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/v-z/williamson-ashley-bio-261x347.jpg",
+  "title": "Ashley Williamson",
+  "description": "Ashley Williamson"
+ },
+ {
+  "id": "img-2e2e766456e505f8",
+  "file": "el-hinnawi-ashraf-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/d-f/el-hinnawi-ashraf-bio-522x694.jpg",
+  "title": "Ashraf El-Hinnawi",
+  "description": "Ashraf El-Hinnawi"
+ },
+ {
+  "id": "img-79256768bac2e6fe",
+  "file": "patel-bhamini-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/p-r/patel-bhamini-mg-bio-522x694.jpg",
+  "title": "Bhamini Patel",
+  "description": "Bhamini Patel"
+ },
+ {
+  "id": "img-6f1e8a7307fd530e",
+  "file": "lin-chen-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/lin-chen-bio-522x694.jpg",
+  "title": "Chen Lin",
+  "description": "Chen Lin"
+ },
+ {
+  "id": "img-3be59d9934f53317",
+  "file": "hackney-christin-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/g-i/hackney-christin-bio-522x694.jpg",
+  "title": "Christin Hackney",
+  "description": "Christin Hackney"
+ },
+ {
+  "id": "img-e6ef792751f66c2f",
+  "file": "johnson-christopher-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/johnson-christopher-bio-522x694.jpg",
+  "title": "Christopher Johnson",
+  "description": "Christopher Johnson"
+ },
+ {
+  "id": "img-ddb18079a8e43651",
+  "file": "forgas-david-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/d-f/forgas-david-bio-522x694.jpg",
+  "title": "David Forgas",
+  "description": "David Forgas"
+ },
+ {
+  "id": "img-2435d590add91853",
+  "file": "mathew-effie-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/m-o/mathew-effie-bio-522x694.jpg",
+  "title": "Effie Mathew",
+  "description": "Effie Mathew"
+ },
+ {
+  "id": "img-6904f431ac9ac03f",
+  "file": "mayekar-emily-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/m-o/mayekar-emily-bio-522x694.jpg",
+  "title": "Emily Mayekar",
+  "description": "Emily Mayekar"
+ },
+ {
+  "id": "img-4c64d4f1d2a5a5c8",
+  "file": "altwerger-gary-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/altwerger-gary-bio-522x694.jpg",
+  "title": "Gary Altwerger",
+  "description": "Gary Altwerger"
+ },
+ {
+  "id": "img-b6268ba9240e3acf",
+  "file": "cvelbar-hannah-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/cvelbar-hannah-bio-522x694.jpg",
+  "title": "Hannah Cvelbar",
+  "description": "Hannah Cvelbar"
+ },
+ {
+  "id": "img-125ae84b9a1442ca",
+  "file": "ma-irene-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/m-o/ma-irene-bio-522x694.jpg",
+  "title": "Irene Ma",
+  "description": "Irene Ma"
+ },
+ {
+  "id": "img-08dcbad3af3a4e57",
+  "file": "shah-jay-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/s-u/shah-jay-mg-bio-522x694.jpg",
+  "title": "Jay Shah",
+  "description": "Jay Shah"
+ },
+ {
+  "id": "img-cc6104e1d33ab1fd",
+  "file": "winer-jeremy-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/v-z/winer-jeremy-bio-522x694.jpg",
+  "title": "Jeremy Winer",
+  "description": "Jeremy Winer"
+ },
+ {
+  "id": "img-09e07963634fedc4",
+  "file": "long-jessica-bio-261x347.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/long-jessica-bio-261x347.jpg",
+  "title": "Jessica Long",
+  "description": "Jessica Long"
+ },
+ {
+  "id": "img-2dd6fe8b367ae8e2",
+  "file": "kang-jieun-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/kang-jieun-bio-522x694.jpg",
+  "title": "Jieun Kang",
+  "description": "Jieun Kang"
+ },
+ {
+  "id": "img-695c31fa66c33f8c",
+  "file": "bernstein-karen-bio-261x347.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/bernstein-karen-bio-261x347.jpg",
+  "title": "Dr. Karen Bernstein",
+  "description": "Dr. Karen Bernstein"
+ },
+ {
+  "id": "img-1ed213f92a175dce",
+  "file": "tyler-kari-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/s-u/tyler-kari-bio-522x694.jpg",
+  "title": "Kari Tyler",
+  "description": "Kari Tyler"
+ },
+ {
+  "id": "img-5e0a17a0635c488e",
+  "file": "drinan-kathleen-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/d-f/drinan-kathleen-mg-bio-522x694.jpg",
+  "title": "Kathleen Drinan",
+  "description": "Kathleen Drinan"
+ },
+ {
+  "id": "img-31c76331d3b510be",
+  "file": "kaylan-kerim-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/kaylan-kerim-bio-522x694.jpg",
+  "title": "Kerim Kaylan",
+  "description": "Kerim Kaylan"
+ },
+ {
+  "id": "img-f2abb62ab4953237",
+  "file": "lau-kheng-joe-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/lau-kheng-joe-mg-bio-522x694.jpg",
+  "title": "Joe Lau Kheng",
+  "description": "Joe Lau Kheng"
+ },
+ {
+  "id": "img-1146a9a2f8fafd1a",
+  "file": "bivens-lestella-bio-261x347.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/bivens-lestella-bio-261x347.jpg",
+  "title": "No Photo",
+  "description": "No Photo"
+ },
+ {
+  "id": "img-8461a03d3e61871d",
+  "file": "boxum-linda-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/boxum-linda-mg-bio-522x694.jpg",
+  "title": "Linda Boxum",
+  "description": "Linda Boxum"
+ },
+ {
+  "id": "img-62f8f08190a8033b",
+  "file": "smith-madeline-bio-261x347.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/s-u/smith-madeline-bio-261x347.jpg",
+  "title": "Madeline Smith",
+  "description": "Madeline Smith"
+ },
+ {
+  "id": "img-aa5b99d93070aefa",
+  "file": "jbara-manar-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/jbara-manar-mg-bio-522x694.jpg",
+  "title": "Manar Jbara",
+  "description": "Manar Jbara"
+ },
+ {
+  "id": "img-3ac0fbe669518975",
+  "file": "mirza-mariam-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/m-o/mirza-mariam-bio-522x694.jpg",
+  "title": "Mariam Mirza",
+  "description": "Mariam Mirza"
+ },
+ {
+  "id": "img-ab3c2be8d716a5b3",
+  "file": "kulich-marta-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/kulich-marta-bio-522x694.jpg",
+  "title": "Marta Kulich",
+  "description": "Marta Kulich"
+ },
+ {
+  "id": "img-a45ccbd0f89bf98d",
+  "file": "chen-may-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/chen-may-bio-522x694.jpg",
+  "title": "May Chen",
+  "description": "May Chen"
+ },
+ {
+  "id": "img-2d1a29ac39ce8b79",
+  "file": "boxum-michael-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/boxum-michael-mg-bio-522x694.jpg",
+  "title": "Michael Boxum",
+  "description": "Michael Boxum"
+ },
+ {
+  "id": "img-4620b508e1ca0334",
+  "file": "jacobs-natalie-bio-522x694.jpeg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/jacobs-natalie-bio-522x694.jpeg",
+  "title": "Natalie Jacobs",
+  "description": "Natalie Jacobs"
+ },
+ {
+  "id": "img-7bbdd59c445481b6",
+  "file": "antonios-nathalie-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/antonios-nathalie-bio-522x694.jpg",
+  "title": "Nathalie Antonios",
+  "description": "Nathalie Antonios"
+ },
+ {
+  "id": "img-69d9a7c2bdb61965",
+  "file": "howarth-nisha-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/g-i/howarth-nisha-bio-522x694.jpg",
+  "title": "Nisha Howarth",
+  "description": "Nisha Howarth"
+ },
+ {
+  "id": "img-224eb044618cdb7e",
+  "file": "farooqui-nishaat-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/d-f/farooqui-nishaat-mg-bio-522x694.jpg",
+  "title": "Nishaat Farooqui",
+  "description": "Nishaat Farooqui"
+ },
+ {
+  "id": "img-a935591bbbbc3983",
+  "file": "choudhri-omar-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/choudhri-omar-bio-522x694.jpg",
+  "title": "Omar Choudhri",
+  "description": "Omar Choudhri"
+ },
+ {
+  "id": "img-0dce54bdc299c74c",
+  "file": "nair-pooja-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/m-o/nair-pooja-mg-bio-522x694.jpg",
+  "title": "Pooja Nair",
+  "description": "Pooja Nair"
+ },
+ {
+  "id": "img-4edf992e5eecc62b",
+  "file": "hamdani-raza-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/g-i/hamdani-raza-mg-bio-522x694.jpg",
+  "title": "Raza Hamdani",
+  "description": "Raza Hamdani"
+ },
+ {
+  "id": "img-eb8fd8c36c1d4aab",
+  "file": "rajjoub-rodwan-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/p-r/rajjoub-rodwan-bio-522x694.jpg",
+  "title": "Rodwan Rajjoub",
+  "description": "Rodwan Rajjoub"
+ },
+ {
+  "id": "img-eaa461066cc16ccd",
+  "file": "ali-rohaid-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/ali-rohaid-bio-522x694.jpg",
+  "title": "Rohaid Ali",
+  "description": "Rohaid Ali"
+ },
+ {
+  "id": "img-1c33d709f6ef3234",
+  "file": "thomas-ronay-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/s-u/thomas-ronay-bio-522x694.jpg",
+  "title": "Ronay Thomas",
+  "description": "Ronay Thomas"
+ },
+ {
+  "id": "img-9d6fe861bbca0b70",
+  "file": "auger-samuel-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/a-c/auger-samuel-bio-522x694.jpg",
+  "title": "Samuel Auger",
+  "description": "Samuel Auger"
+ },
+ {
+  "id": "img-8ebb88ab2c1c6ee3",
+  "file": "gaines-sara-bio-261x347.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/g-i/gaines-sara-bio-261x347.jpg",
+  "title": "Sara Gaines",
+  "description": "Sara Gaines"
+ },
+ {
+  "id": "img-72a8c608c2bed252",
+  "file": "mazumdar-shaibal-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/m-o/mazumdar-shaibal-mg-bio-522x694.jpg",
+  "title": "Shaibal Mazumdar",
+  "description": "Shaibal Mazumdar"
+ },
+ {
+  "id": "img-cf2a62b5e6a0697a",
+  "file": "tang-sheng-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/s-u/tang-sheng-bio-522x694.jpg",
+  "title": "Sheng Tang",
+  "description": "Sheng Tang"
+ },
+ {
+  "id": "img-21ee39b7574c92b8",
+  "file": "punatar-shil-mg-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/p-r/punatar-shil-mg-bio-522x694.jpg",
+  "title": "Shil Punatar",
+  "description": "Shil Punatar"
+ },
+ {
+  "id": "img-4caa206d7ab0c69a",
+  "file": "scaglione-steven-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/s-u/scaglione-steven-bio-522x694.jpg",
+  "title": "Steven Scagilone",
+  "description": "Steven Scagilone"
+ },
+ {
+  "id": "img-c26e426c599f0688",
+  "file": "dicristofano-vanessa-bio-522x694.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/d-f/dicristofano-vanessa-bio-522x694.jpg",
+  "title": "Vanessa DiCristofano",
+  "description": "Vanessa DiCristofano"
+ },
+ {
+  "id": "img-52d61c413b2109fc",
+  "file": "li-xiaoyi-261x347.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/physician-photos/j-l/li-xiaoyi-261x347.jpg",
+  "title": "Xiaoyi Li",
+  "description": "Xiaoyi Li"
+ },
+ {
+  "id": "img-37e42ffda5805a9c",
+  "file": "home-page-banner-map-020425.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/module-images/hero-carousel/homepage-hero/home-page-banner-map-020425.jpg",
+  "title": "Where You Need Us, When You Need Us.",
+  "description": "Where You Need Us, When You Need Us."
+ },
+ {
+  "id": "img-1c7078c595a46276",
+  "file": "primary-care-multispot-556x290.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/module-images/multispotlight/adult-hp/primary-care-multispot-556x290.jpg",
+  "title": "Young female doctor using a sphygmomanometer to measure a patient's blood pressure",
+  "description": "Young female doctor using a sphygmomanometer to measure a patient's blood pressure"
+ },
+ {
+  "id": "img-e5c9af5d51fd79b3",
+  "file": "cancer-patient-scarf-nurse-multispotlight-556x290.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/module-images/multispotlight/adult-hp/cancer-patient-scarf-nurse-multispotlight-556x290.jpg",
+  "title": "Asian female cancer patient wearing headscarf, talking to female nurse or doctor",
+  "description": "Asian female cancer patient wearing headscarf, talking to female nurse or doctor"
+ },
+ {
+  "id": "img-5c0d237772379f36",
+  "file": "urgent-care-multispot-556x290.jpg",
+  "contentType": "image/jpeg",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/module-images/multispotlight/adult-hp/urgent-care-multispot-556x290.jpg",
+  "title": "Unrecognizable female doctor examines elementary age girl's injured ankle. The girl's ankle is wrapped in a white bandage.",
+  "description": "Unrecognizable female doctor examines elementary age girl's injured ankle. The girl's ankle is wrapped in a white bandage."
+ },
+ {
+  "id": "img-7ca466274a252e93",
+  "file": "couple-virtual-appointment-556x290.png",
+  "contentType": "image/png",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/module-images/multispotlight/adult-hp/couple-virtual-appointment-556x290.png",
+  "title": "Couple meeting with doctor for virtual appointment using tablet",
+  "description": "Couple meeting with doctor for virtual appointment using tablet"
+ },
+ {
+  "id": "img-4f48ed536b6ff4c7",
+  "file": "ucm-logo-horizontal.png",
+  "contentType": "image/png",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/images/ucmc/landing-pages/ucm-logo-horizontal.png",
+  "title": "At the Forefront - UChicago Medicine",
+  "description": "At the Forefront - UChicago Medicine"
+ },
+ {
+  "id": "img-87dac644be1e7f9d",
+  "file": "image-37.png",
+  "contentType": "image/png",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/header-and-footer-images/image-37.png",
+  "title": "USNWR Regional Hospital Badge",
+  "description": "USNWR Regional Hospital Badge"
+ },
+ {
+  "id": "img-488f58b7612a3180",
+  "file": "usnwr-badge-ranked10spc-2026-2027.png",
+  "contentType": "image/png",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/header-and-footer-images/usnwr-badge-ranked10spc-2026-2027.png",
+  "title": "U.S. News & World Report Best Hospitals badge",
+  "description": "U.S. News & World Report Best Hospitals badge"
+ }
+]
