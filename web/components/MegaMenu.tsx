@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 
 export interface MenuItem { id: string; label: string; url?: string; icon?: string; variant?: string; children?: MenuItem[] }
@@ -9,7 +9,7 @@ export interface MenuItem { id: string; label: string; url?: string; icon?: stri
 const A = ({ item, className }: { item: MenuItem; className?: string }) =>
   item.url?.startsWith("/") ? <Link href={item.url} className={className}>{item.label}</Link> : <a href={item.url} className={className}>{item.label}</a>;
 
-export default function MegaMenu({ items, utility, search }: { items: MenuItem[]; utility: MenuItem[]; search?: ReactNode }) {
+export default function MegaMenu({ items, utility }: { items: MenuItem[]; utility: MenuItem[] }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +33,6 @@ export default function MegaMenu({ items, utility, search }: { items: MenuItem[]
         </svg>
       </button>
       <nav id="primary-nav" className={`primary-nav ${mobileOpen ? "open" : ""}`} aria-label="Main navigation" onClick={onNavClick}>
-        {search && <div className="mobile-search">{search}</div>}
         <ul>
           {items.map((top) => {
             const isOpen = open === top.id;
@@ -43,7 +42,7 @@ export default function MegaMenu({ items, utility, search }: { items: MenuItem[]
               <li key={top.id}>
                 <button className="nav-top" aria-expanded={isOpen} aria-controls={`mega-${top.id}`} onClick={() => setOpen(isOpen ? null : top.id)}>
                   {top.label}
-                  <svg className="chev" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M6 9l6 6 6-6" /></svg>
+                  <svg className="chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8l8 8 8-8" /></svg>
                 </button>
                 <div id={`mega-${top.id}`} className={`mega ${isOpen ? "open" : ""}`}>
                   <div className="mega-grid">

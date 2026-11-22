@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CtfImage from "./CtfImage";
 import HeaderSearch from "./HeaderSearch";
+import HeaderScroll from "./HeaderScroll";
 import Icon from "./Icon";
 import MegaMenu, { type MenuItem } from "./MegaMenu";
 import SmartLink from "./SmartLink";
@@ -46,11 +47,13 @@ export default function Header({ settings }: { settings: SiteSettings }) {
             {buttons.map((b) => (
               <SmartLink key={b.sys.id} url={b.fields.url} className="btn header-cta"><Icon name={b.fields.icon} />{b.fields.label}</SmartLink>
             ))}
-            <MegaMenu items={primary} utility={utility.map(toMenu)} search={<HeaderSearch form={settings.fields.searchForm} id="mobile-search" />} />
+            <MegaMenu items={primary} utility={utility.map(toMenu)} />
           </div>
           <div className="header-search-row"><HeaderSearch form={settings.fields.searchForm} /></div>
         </div>
       </div>
+      <div className="container mobile-search-bar"><HeaderSearch form={settings.fields.searchForm} id="mobile-search" /></div>
+      <HeaderScroll />
     </header>
   );
 }

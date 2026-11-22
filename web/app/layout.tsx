@@ -9,7 +9,7 @@ import { getSiteSettings } from "@/lib/contentful";
 import "./globals.css";
 
 // Gotham (the original site's face) is licensed; Montserrat is the closest open match.
-const sans = Montserrat({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "700"] });
+const sans = Montserrat({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettings();
