@@ -2,7 +2,7 @@
 
 A replica of [uchicagomedicine.org](https://www.uchicagomedicine.org) running entirely on **Contentful** (content model, entries, images, form submissions) with a **Next.js 16** front end on Vercel.
 
-Live: https://uchicago-med-contentful.vercel.app
+Live: https://uchicago-med-contentful.vercel.app — pushes to `main` deploy to production via Vercel (project root: `web/`); other branches get preview deployments.
 
 | Path | What |
 |---|---|
