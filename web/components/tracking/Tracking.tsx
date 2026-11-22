@@ -11,7 +11,9 @@ type ConciergeDetail = { role?: string; recommendations?: { url?: string; title?
 
 export default function Tracking({ site, beaconUrl }: { site: string; beaconUrl?: string }) {
   const path = usePathname();
-  const query = useSearchParams().toString();
+  const params = new URLSearchParams(useSearchParams());
+  params.delete("demo"); // the inspector flag is not visitor behavior
+  const query = params.toString();
 
   useEffect(() => configureTracking({ site, beaconUrl }), [site, beaconUrl]);
 
