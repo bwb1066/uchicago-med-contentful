@@ -5,8 +5,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ConciergeBubble from "@/components/ConciergeBubble";
 import Preview from "@/components/Preview";
+import Tracking from "@/components/tracking/Tracking";
+import DemoPanel from "@/components/tracking/DemoPanel";
 import { getSiteSettings } from "@/lib/contentful";
-import { SITE_URL } from "@/lib/site";
+import { SITE_HOST, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Gotham (the original site's face) is licensed; Montserrat is the closest open match.
@@ -27,6 +29,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {settings && <Header settings={settings} />}
         <main id="main">{children}</main>
         {settings && <Footer settings={settings} />}
+        <Suspense><Tracking site={SITE_HOST} beaconUrl={settings?.fields.salesforceBeaconUrl} /></Suspense>
+        <DemoPanel />
         {settings?.fields.conciergeSiteKey && <ConciergeBubble siteKey={settings.fields.conciergeSiteKey} siteName={settings.fields.siteName} />}
       </body>
     </html>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SearchForm from "../SearchForm";
 import SiteSearch from "./SiteSearch";
+import TrackView from "../tracking/TrackView";
 import { LocationCard, PhysicianCard } from "../ResultCards";
 import { getFilterOptions, searchLocations, searchPhysicians, type SearchParams } from "@/lib/contentful";
 import { inspect } from "@/lib/inspect";
@@ -30,6 +31,7 @@ export default async function DirectorySearch({ id, fields: f, searchParams }: {
   const hasFilters = KEYS.some((k) => k !== "page" && params[k]);
   return (
     <section className="section" style={{ paddingTop: 24 }}>
+      <TrackView event="search" fields={{ directory: f.directory, ...params, resultCount: results.total }} />
       <div className="container">
         <h1 {...inspect(id, "title")}>{f.title}</h1>
         {f.intro && <p className="muted" style={{ maxWidth: 720 }}>{f.intro}</p>}

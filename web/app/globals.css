@@ -392,3 +392,24 @@ label { font-weight: 500; display: block; margin-bottom: 4px; }
 /* concierge trigger: sparkle + "Ask AI" pill */
 .concierge-bubble { width: auto; height: 52px; padding: 0 22px 0 18px; gap: 10px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 1.05rem; }
 .concierge-bubble svg { width: 24px; height: 24px; flex: none; }
+
+/* ---------- ?demo tracking inspector (lower left; the concierge owns lower right) ---------- */
+.sf-demo { position: fixed; left: 20px; bottom: 20px; z-index: 10001; width: min(420px, calc(100vw - 40px)); font-size: .85rem;
+  background: #fff; color: var(--gray-900); border: 1px solid var(--gray-200); border-radius: var(--radius); box-shadow: 0 6px 24px rgb(0 0 0 / 22%); }
+.sf-demo:not(.open) { width: auto; }
+.sf-demo-toggle { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 14px; border: 0; background: #032d60; color: #fff;
+  font: inherit; font-weight: 600; cursor: pointer; border-radius: var(--radius); }
+.sf-demo.open .sf-demo-toggle { border-radius: var(--radius) var(--radius) 0 0; }
+.sf-demo-count { background: #0b5cab; border-radius: 999px; padding: 0 8px; }
+.sf-demo-body { max-height: min(60vh, 520px); overflow: auto; padding: 10px 14px; }
+.sf-demo-state { margin: 0 0 8px; padding: 6px 8px; border-radius: 4px; background: var(--gray-100); }
+.sf-demo-state.ready { background: #e3f3e6; }
+.sf-demo-state.error, .sf-demo-state.opted-out { background: #fdecea; }
+.sf-demo ol { margin: 0; padding: 0; list-style: none; }
+.sf-demo li { border-top: 1px solid var(--gray-100); padding: 6px 0; }
+.sf-demo summary { cursor: pointer; }
+.sf-demo-status { font-size: .75rem; padding: 1px 6px; border-radius: 4px; background: var(--gray-100); }
+.sf-demo-status.sent { background: #e3f3e6; }
+.sf-demo-status.queued { background: #fff4d6; }
+.sf-demo pre { margin: 6px 0 0; padding: 8px; background: var(--gray-50); border-radius: 4px; overflow: auto; font-size: .78rem; }
+.sf-demo .muted { margin: 4px 0; }

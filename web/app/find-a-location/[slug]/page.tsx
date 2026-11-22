@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import CtfImage from "@/components/CtfImage";
 import RichText from "@/components/RichText";
 import { PhysicianCard } from "@/components/ResultCards";
+import TrackView from "@/components/tracking/TrackView";
 import { getAllSlugs, getLocation, getPhysiciansAtLocation } from "@/lib/contentful";
 import { inspect } from "@/lib/inspect";
 
@@ -28,6 +29,7 @@ async function LocationDetail({ params }: { params: PageProps<"/find-a-location/
   const directions = f.geo ? `https://www.google.com/maps/dir/?api=1&destination=${f.geo.lat},${f.geo.lon}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   return (
     <>
+      <TrackView event="locationView" fields={{ locationSlug: f.slug, locationName: f.name, city: f.city, locationTypes: f.locationTypes?.join(",") }} />
       <Breadcrumb trail={[{ label: "Find a Location", href: "/find-a-location" }, { label: f.name }]} />
       <div className="container" style={{ paddingTop: 16 }}>
         <h1 {...inspect(id, "name")}>{f.name}</h1>

@@ -23,7 +23,7 @@ export type Form = Entry<{
 export type SiteSettings = Entry<{
   siteName: string; logo?: Asset; utilityNav?: Navigation; primaryNav?: Navigation; footerNav?: Navigation;
   appointmentPhone?: string; address?: string; mainPhone?: string; awardBadges?: Asset[]; newsletterForm?: Form; searchForm?: Form;
-  copyright?: string; conciergeSiteKey?: string;
+  copyright?: string; conciergeSiteKey?: string; salesforceBeaconUrl?: string;
 }>;
 
 export type Card = Entry<{ heading: string; body?: Document; image?: Asset; linkLabel?: string; linkUrl?: string }>;

@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import CtfImage from "@/components/CtfImage";
 import RichText from "@/components/RichText";
 import SmartLink from "@/components/SmartLink";
+import TrackView from "@/components/tracking/TrackView";
 import { getAllSlugs, getPhysician } from "@/lib/contentful";
 import { inspect } from "@/lib/inspect";
 
@@ -34,6 +35,10 @@ async function Profile({ params }: { params: PageProps<"/find-a-physician/physic
   ];
   return (
     <>
+      <TrackView event="physicianView" fields={{
+        physicianSlug: f.slug, physicianName: f.name, specialties: f.specialties?.map((s) => s.fields.slug).join(","),
+        locationSlug: loc?.fields.slug, onlineScheduling: !!f.onlineScheduling,
+      }} />
       <Breadcrumb trail={[{ label: "Find a Doctor", href: "/find-a-physician" }, { label: f.name }]} />
       <div className="container profile">
         <div>

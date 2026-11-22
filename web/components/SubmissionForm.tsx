@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { submitForm, type FormState } from "@/app/actions";
+import { track } from "@/lib/tracking";
 import type { FormField } from "@/lib/types";
 
 export interface SubmissionFormProps {
@@ -10,6 +11,8 @@ export interface SubmissionFormProps {
 
 export default function SubmissionForm({ formId, title, intro, submitLabel, fields, compact }: SubmissionFormProps) {
   const [state, action, pending] = useActionState<FormState, FormData>(submitForm.bind(null, formId), {});
+  // Only the form id is tracked: submitted values (email etc.) stay in Contentful.
+  useEffect(() => { if (state.ok) track("formSubmit", { formId }); }, [state.ok, formId]);
   if (state.ok) return <p className="form-message ok" role="status">{state.message}</p>;
   return (
     <form action={action} noValidate>

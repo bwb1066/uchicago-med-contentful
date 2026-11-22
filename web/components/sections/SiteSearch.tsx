@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HeaderSearch from "../HeaderSearch";
 import { LocationCard, PhysicianCard } from "../ResultCards";
+import TrackView from "../tracking/TrackView";
 import { searchAll } from "@/lib/contentful";
 import { inspect } from "@/lib/inspect";
 import type { Form } from "@/lib/types";
@@ -12,6 +13,7 @@ export default async function SiteSearch({ id, title, form, q, perGroup }: { id:
   const total = r.physicians.total + r.locations.total + r.specialties.total;
   return (
     <section className="section" style={{ paddingTop: 24 }}>
+      {q && <TrackView event="search" fields={{ directory: "all", q, resultCount: total }} />}
       <div className="container">
         <h1 {...inspect(id, "title")}>{title}</h1>
         <div style={{ maxWidth: 720 }}><HeaderSearch form={form} id="site-search-page" value={q} /></div>

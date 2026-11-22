@@ -4,6 +4,7 @@
 // Lazy-loads the shared multi-tenant widget on first click; the site key
 // comes from the Site settings entry in Contentful.
 import { useRef } from "react";
+import { track } from "@/lib/tracking";
 
 const WIDGET_BASE = "https://bwb1066.github.io/brand-concierge/widget/";
 const WIDGET_URL = `${WIDGET_BASE}brand-concierge.js?v=commerce3`;
@@ -17,6 +18,7 @@ const importExternal = new Function("u", "return import(u)") as (u: string) => P
 export default function ConciergeBubble({ siteKey, siteName }: { siteKey: string; siteName: string }) {
   const mod = useRef<Widget | null>(null);
   async function open() {
+    track("conciergeOpen");
     if (!mod.current) {
       mod.current = await importExternal(WIDGET_URL);
       mod.current.init({ supabaseUrl: SUPABASE_URL, anonKey: ANON_KEY, siteKey, showTrigger: false, widgetBase: WIDGET_BASE });
