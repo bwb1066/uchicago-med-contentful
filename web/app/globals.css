@@ -372,3 +372,19 @@ label { font-weight: 500; display: block; margin-bottom: 4px; }
   border-right: 2.5px solid var(--maroon); border-top: 2.5px solid var(--maroon);
   transform: translateY(-50%) rotate(45deg);
 }
+
+/* hero intro sits at 45% of the image height like the source (not centered), clearing the map pins */
+.hero-media { --hero-h: 400px; }
+@media (min-width: 768px) {
+  .hero-intro > .container { margin-top: calc(var(--hero-h) * -0.1); }
+}
+@media (min-width: 1536px) {
+  .hero-media { --hero-h: 535px; }
+}
+/* The map scales with the viewport, so the headline does too, staying left of the pins */
+@media (min-width: 1280px) {
+  .hero-intro h1 { font-size: min(3rem, 2.95vw); }
+}
+@media (min-width: 1536px) {
+  .hero-intro > .container { margin-top: calc(var(--hero-h) * -0.16); }
+}
