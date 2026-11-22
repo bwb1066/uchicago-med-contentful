@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Sections from "./sections/Sections";
 import { getPage } from "@/lib/contentful";
+import { markdownPath } from "@/lib/markdown";
 
 type RawParams = Record<string, string | string[] | undefined>;
 
@@ -12,6 +13,7 @@ export async function pageMetadata(slug: string): Promise<Metadata> {
   return {
     title: slug === "home" ? { absolute: page.fields.seoTitle || page.fields.title } : page.fields.seoTitle?.replace(/ - UChicago Medicine$/, "") || page.fields.title,
     description: page.fields.seoDescription,
+    alternates: { types: { "text/markdown": markdownPath(slug === "home" ? "/" : `/${slug}`) } },
     openGraph: og ? { images: [`https:${og}`] } : undefined,
   };
 }

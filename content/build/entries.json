@@ -124,7 +124,7 @@
     "en-US": "773-702-7200"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 8 am - 5 pm</p>\n<p>Saturday, Sunday: Closed</p>"
+    "en-US": "Monday - Friday: 8 am - 5 pm\nSaturday, Sunday: Closed"
    },
    "body": {
     "en-US": {
@@ -1550,7 +1550,7 @@
     "en-US": "630-286-5500"
    },
    "hours": {
-    "en-US": "<p><strong>General Hours</strong></p>\n<p>Monday - Friday: 8 am - 4 pm</p>\n<p>See below for clinic-specific hours.</p>"
+    "en-US": "General Hours\nMonday - Friday: 8 am - 4 pm\nSee below for clinic-specific hours."
    },
    "body": {
     "en-US": {
@@ -3330,7 +3330,7 @@
     "en-US": "708-799-8400"
    },
    "hours": {
-    "en-US": "<p>Mon.-Fri.: 8 am - 4:30 pm</p>\n<p>Urgent Aid open 24/7</p>\n<p><strong>Lab Hours:</strong></p>\n<p>Mon.-Fri.: 7 am - 6 pm</p>\n<p>Sat.: 7 am - 2 pm</p>\n<p>Sun.: Closed</p>"
+    "en-US": "Mon.-Fri.: 8 am - 4:30 pm\nUrgent Aid open 24/7\nLab Hours:\nMon.-Fri.: 7 am - 6 pm\nSat.: 7 am - 2 pm\nSun.: Closed"
    },
    "body": {
     "en-US": {
@@ -4130,7 +4130,7 @@
     "en-US": "855-826-3878"
    },
    "hours": {
-    "en-US": "<p>Mon-Fri: 5am&ndash;7pm<br />\nSat-Sun: 7am&ndash;7pm</p>"
+    "en-US": "Mon-Fri: 5am&ndash;7pm\nSat-Sun: 7am&ndash;7pm"
    },
    "body": {
     "en-US": {
@@ -4740,7 +4740,7 @@
     "en-US": "708-333-2300"
    },
    "hours": {
-    "en-US": "Mon-Fri: 7am&ndash;5:30pm<br />\nSat-Sun: Closed"
+    "en-US": "Mon-Fri: 7am&ndash;5:30pm\nSat-Sun: Closed"
    },
    "body": {
     "en-US": {
@@ -5359,7 +5359,7 @@
     "en-US": "708-429-3300"
    },
    "hours": {
-    "en-US": "<p><strong>Mon - Fri: </strong>7 am to 7 pm</p>\n<p><strong>Urgent Aid:&nbsp;</strong>Open 24/7&nbsp;</p>\n<p><strong>Lab Hours:</strong></p>\n<p>Mon - Fri: 7 am - 6 pm</p>\n<p>Sat: 7 am - 2 pm</p>\n<p>Sun: Closed</p>"
+    "en-US": "Mon - Fri: 7 am to 7 pm\nUrgent Aid: Open 24/7\nLab Hours:\nMon - Fri: 7 am - 6 pm\nSat: 7 am - 2 pm\nSun: Closed"
    },
    "body": {
     "en-US": {
@@ -6311,7 +6311,7 @@
     "en-US": "1-888-824-0200"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 7 am - 5 pm<br />\nSaturday and Sunday: Closed</p>"
+    "en-US": "Monday - Friday: 7 am - 5 pm\nSaturday and Sunday: Closed"
    },
    "body": {
     "en-US": {
@@ -6696,7 +6696,7 @@
     "en-US": "1-855-826-1400"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 8 am - 4 pm</p>\n<p>Saturday, Sunday: Closed</p>"
+    "en-US": "Monday - Friday: 8 am - 4 pm\nSaturday, Sunday: Closed"
    },
    "body": {
     "en-US": {
@@ -6989,7 +6989,7 @@
     "en-US": "872-317-0507"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 7 am - 5 pm</p>"
+    "en-US": "Monday - Friday: 7 am - 5 pm"
    },
    "body": {
     "en-US": {
@@ -7662,7 +7662,7 @@
     "en-US": "1-888-824-0200"
    },
    "hours": {
-    "en-US": "<p>Open 24 hours a day</p>"
+    "en-US": "Open 24 hours a day"
    },
    "body": {
     "en-US": {
@@ -7901,7 +7901,7 @@
     "en-US": "773-795-0050"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 8 am - 4:30 pm</p>\n<p>Saturday, Sunday: Closed</p>"
+    "en-US": "Monday - Friday: 8 am - 4:30 pm\nSaturday, Sunday: Closed"
    },
    "body": {
     "en-US": {
@@ -8187,7 +8187,7 @@
     "en-US": "1-888-824-0200"
    },
    "hours": {
-    "en-US": "<ul>\n    <li>Monday - Friday: 8 am - 5 pm</li>\n    <li>Saturday and Sunday: Closed</li>\n</ul>"
+    "en-US": "Monday - Friday: 8 am - 5 pm\nSaturday and Sunday: Closed"
    },
    "body": {
     "en-US": {
@@ -9110,7 +9110,7 @@
     "en-US": "219-407-5500"
    },
    "hours": {
-    "en-US": "<p>Mon-Fri: 8 am &ndash;&nbsp;5 pm<br />\nLab and Imaging, Mon-Fri: 7:30 am &ndash;&nbsp;5:30 pm<br />\nER: 24/7</p>"
+    "en-US": "Mon-Fri: 8 am &ndash; 5 pm\nLab and Imaging, Mon-Fri: 7:30 am &ndash; 5:30 pm\nER: 24/7"
    },
    "body": {
     "en-US": {
@@ -9575,7 +9575,7 @@
     "en-US": "1-888-824-0200"
    },
    "hours": {
-    "en-US": "<p>Monday - Thursday: 8 a.m. - 8 p.m.<br />\nFriday: 8 a.m. - 5 p.m.&nbsp;<br />\nSaturday: Closed<br />\nSunday: Closed</p>"
+    "en-US": "Monday - Thursday: 8 a.m. - 8 p.m.\nFriday: 8 a.m. - 5 p.m.\nSaturday: Closed\nSunday: Closed"
    },
    "body": {
     "en-US": {
@@ -10616,7 +10616,7 @@
     "en-US": "1-888-824-0200"
    },
    "hours": {
-    "en-US": "<p>Monday - Saturday: 7:30 am - 6 pm<br />\nSunday: Closed</p>"
+    "en-US": "Monday - Saturday: 7:30 am - 6 pm\nSunday: Closed"
    },
    "body": {
     "en-US": {
@@ -11115,7 +11115,7 @@
     "en-US": "708-915-2273"
    },
    "hours": {
-    "en-US": "<p><strong>Appointments:&nbsp;</strong>Mon - Fri 8:30 a.m. - 5 p.m.</p>\n<p><strong>Labor and Delivery:&nbsp;</strong>Open 24/7</p>\n<p><a href=\"/find-a-location/uchicago-medicine-family-birth-center---harvey/patient-and-visitor-information\">Get the latest updates on visiting hours</a></p>"
+    "en-US": "Appointments: Mon - Fri 8:30 a.m. - 5 p.m.\nLabor and Delivery: Open 24/7\nGet the latest updates on visiting hours"
    },
    "body": {
     "en-US": {
@@ -11669,7 +11669,7 @@
     "en-US": "773-702-1000"
    },
    "hours": {
-    "en-US": "<p><strong>Appointments:&nbsp;</strong>Mon - Fri 8:30 a.m. - 5 p.m.</p>\n<p><strong>Labor and Delivery:&nbsp;</strong>Open 24/7</p>\n<p><a href=\"/find-a-location/uchicago-medicine-family-birth-center-hyde-park/patient-and-visitor-information\">Get the latest updates on visiting hours</a></p>"
+    "en-US": "Appointments: Mon - Fri 8:30 a.m. - 5 p.m.\nLabor and Delivery: Open 24/7\nGet the latest updates on visiting hours"
    },
    "body": {
     "en-US": {
@@ -12777,7 +12777,7 @@
     "en-US": "773-702-6840"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 8 am - 5 pm</p>\n<p>Saturday and Sunday: Closed</p>"
+    "en-US": "Monday - Friday: 8 am - 5 pm\nSaturday and Sunday: Closed"
    },
    "body": {
     "en-US": {
@@ -12985,7 +12985,7 @@
     "en-US": "708-915-3100"
    },
    "hours": {
-    "en-US": "<p>Monday: 8 a.m. - 5 p.m.<br />\nTuesday: 8:30 a.m. - 6 p.m.<br />\nWednesday - Friday: 8 a.m. - 4:30 p.m.<br />\nSaturday: Open 1st Saturday of the month, 8 a.m. - 12 p.m.<br />\nSunday: Closed</p>"
+    "en-US": "Monday: 8 a.m. - 5 p.m.\nTuesday: 8:30 a.m. - 6 p.m.\nWednesday - Friday: 8 a.m. - 4:30 p.m.\nSaturday: Open 1st Saturday of the month, 8 a.m. - 12 p.m.\nSunday: Closed"
    }
   }
  },
@@ -13082,7 +13082,7 @@
     "en-US": "708-915-3100"
    },
    "hours": {
-    "en-US": "<p>Monday - Tuesday: 8 am - 6 pm<br />\nWednesday: 8:30 am - 6 pm<br />\nThursday: 8:30 am - 5 pm<br />\nFriday: 8 am - 5 pm<br />\nSaturday: 8 am - 12 pm*<br />\nSunday: Closed<br />\n<br />\n* Saturday hours available every second and fourth Saturday of the month.\n</p>"
+    "en-US": "Monday - Tuesday: 8 am - 6 pm\nWednesday: 8:30 am - 6 pm\nThursday: 8:30 am - 5 pm\nFriday: 8 am - 5 pm\nSaturday: 8 am - 12 pm*\nSunday: Closed\n* Saturday hours available every second and fourth Saturday of the month."
    },
    "body": {
     "en-US": {
@@ -13392,7 +13392,7 @@
     "en-US": "708-474-8844"
    },
    "hours": {
-    "en-US": "<p>Mon., Wed., Thurs.: 8:30 am - 5 pm<br />\nTues.: 8 am - 6 pm<br />\nFri.: 8 am - 5 pm<br />\n3rd Sat. of each month: 8 am - 12 pm<br />\nSun.: Closed</p>"
+    "en-US": "Mon., Wed., Thurs.: 8:30 am - 5 pm\nTues.: 8 am - 6 pm\nFri.: 8 am - 5 pm\n3rd Sat. of each month: 8 am - 12 pm\nSun.: Closed"
    }
   }
  },
@@ -13499,7 +13499,7 @@
     "en-US": "708-915-3100"
    },
    "hours": {
-    "en-US": "<p>Mon. - Thurs.: 7 am - 4 pm<br />\nFri.: 7 am - noon<br />\nSat., Sun.: Closed</p>"
+    "en-US": "Mon. - Thurs.: 7 am - 4 pm\nFri.: 7 am - noon\nSat., Sun.: Closed"
    },
    "body": {
     "en-US": {
@@ -14226,7 +14226,7 @@
     "en-US": "1-888-824-0200"
    },
    "hours": {
-    "en-US": "<span id=\"docs-internal-guid-1dee2842-7fff-039a-acbe-94e5b0671251\" style=\"color: #000000;\">Mon-Fri: 8am&ndash;5pm</span>"
+    "en-US": "Mon-Fri: 8am&ndash;5pm"
    },
    "body": {
     "en-US": {
@@ -14828,7 +14828,7 @@
     "en-US": "888-824-0200"
    },
    "hours": {
-    "en-US": "<span style=\"color: #373737; background-color: #ffffff;\">Mon. - Fri.: 7 am - 5 pm</span><br style=\"color: #373737; background-color: #ffffff;\" />\n<span style=\"color: #373737; background-color: #ffffff;\">Sat., Sun.: Closed</span>"
+    "en-US": "Mon. - Fri.: 7 am - 5 pm\nSat., Sun.: Closed"
    },
    "body": {
     "en-US": {
@@ -15676,7 +15676,7 @@
     "en-US": "708-730-1300"
    },
    "hours": {
-    "en-US": "<p>Monday - Thursday: 7 am - 7 pm<br />\nFriday: 7 am - 4 pm<br />\nSaturday and Sunday: Closed</p>\n<p><strong>Urgent Aid</strong><br />\nOpen 24/7</p>"
+    "en-US": "Monday - Thursday: 7 am - 7 pm\nFriday: 7 am - 4 pm\nSaturday and Sunday: Closed\nUrgent Aid\nOpen 24/7"
    },
    "body": {
     "en-US": {
@@ -16136,7 +16136,7 @@
     "en-US": "773-702-6891"
    },
    "hours": {
-    "en-US": "<p>Monday-Thursday: 7 am - 6:30 pm</p>\n<p>Friday: 7 am - 4:30 pm</p>"
+    "en-US": "Monday-Thursday: 7 am - 6:30 pm\nFriday: 7 am - 4:30 pm"
    }
   }
  },
@@ -16546,7 +16546,7 @@
     "en-US": "888-824-0200"
    },
    "hours": {
-    "en-US": "<p><strong>Primary Care Hours<br />\n339 E. Grand Ave.</strong><br />\nMon. &amp; Fri.: 8 am - 5 pm<br />\nTues., Wed., Thurs.: 8 am - 8 pm<br />\nSat.: 8 am - noon (2nd &amp; 4th Saturdays of the month)<br />\nSun.: Closed</p>\n<p><strong>Specialty Care Hours<br />\n355 E. Grand Ave.</strong><br />\nMon. - Fri.: 8 am - 5 pm<br />\nSat., Sun.: Closed</p>\n<p><strong>Urgent Care Hours</strong><br />\n<strong>339 E. Grand Ave.</strong><br />\nMon. - Fri.: 8 am - 8 pm<br />\nSat., Sun.: 8 am - 4 pm</p>\n<p>&nbsp;</p>"
+    "en-US": "Primary Care Hours\n339 E. Grand Ave.\nMon. & Fri.: 8 am - 5 pm\nTues., Wed., Thurs.: 8 am - 8 pm\nSat.: 8 am - noon (2nd & 4th Saturdays of the month)\nSun.: Closed\nSpecialty Care Hours\n355 E. Grand Ave.\nMon. - Fri.: 8 am - 5 pm\nSat., Sun.: Closed\nUrgent Care Hours\n339 E. Grand Ave.\nMon. - Fri.: 8 am - 8 pm\nSat., Sun.: 8 am - 4 pm"
    },
    "body": {
     "en-US": {
@@ -17630,7 +17630,7 @@
     "en-US": "877-336-5667"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 8 am - 5 pm</p>\n<p>Saturday and Sunday: Closed</p>"
+    "en-US": "Monday - Friday: 8 am - 5 pm\nSaturday and Sunday: Closed"
    },
    "body": {
     "en-US": {
@@ -17982,7 +17982,7 @@
     "en-US": "773-702-4500"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 8 am - 4:30 pm<br />\nSaturday and Sunday: Closed</p>"
+    "en-US": "Monday - Friday: 8 am - 4:30 pm\nSaturday and Sunday: Closed"
    },
    "body": {
     "en-US": {
@@ -18136,7 +18136,7 @@
     "en-US": "773-702-4500"
    },
    "hours": {
-    "en-US": "<p> Thursdays: 9 am - 4 pm\n<br/>\nAvailability may vary. Please call for more information.</p>"
+    "en-US": "Thursdays: 9 am - 4 pm\nAvailability may vary. Please call for more information."
    },
    "body": {
     "en-US": {
@@ -18419,7 +18419,7 @@
     "en-US": "773-702-6840"
    },
    "hours": {
-    "en-US": "<p>Monday - Friday: 8 am - 5 pm<br />\nSaturday - Sunday: Closed</p>"
+    "en-US": "Monday - Friday: 8 am - 5 pm\nSaturday - Sunday: Closed"
    },
    "body": {
     "en-US": {

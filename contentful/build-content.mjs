@@ -32,6 +32,9 @@ const link = (id, linkType = 'Entry') => ({ sys: { type: 'Link', linkType, id } 
 const val = (f) => (typeof f?.value === 'string' ? f.value.trim() : f?.value);
 
 const entries = new Map(); // id -> { contentType, fields }
+// Hours etc. arrive as HTML paragraphs; keep one line per paragraph/<br>, no tags.
+const htmlLines = (h) => (h || '').replace(/<\/p>|<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+  .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 function entry(contentType, id, fields) {
   const clean = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, L(v)]).filter(([, v]) => v));
   entries.set(id, { id, contentType, fields: clean });
@@ -173,7 +176,7 @@ for (const f of fs.readdirSync(path.join(RAW, 'locations')).sort()) {
     zip: val(r['Zip Code']),
     geo: Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : undefined,
     phone: val(r['Phone Number']),
-    hours: val(r['Hours of Operation']) || (val(r['Location Hours']) || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+    hours: htmlLines(val(r['Hours of Operation']) || val(r['Location Hours'])),
     body: rich(val(r['Body Content']), name),
   });
   locationIds.set(`/find-a-location/${slug}`, lnk);

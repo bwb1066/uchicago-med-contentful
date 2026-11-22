@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: PageProps<"/find-a-physician/
   const p = await getPhysician((await params).slug);
   if (!p) return {};
   const specs = p.fields.specialties?.map((s) => s.fields.name).join(", ");
-  return { title: p.fields.name, description: `${p.fields.name}${specs ? ` — ${specs}` : ""} at UChicago Medicine.` };
+  return { title: p.fields.name, description: `${p.fields.name}${specs ? ` — ${specs}` : ""} at UChicago Medicine.`,
+    alternates: { types: { "text/markdown": `/find-a-physician/physician/${p.fields.slug}.md` } },
+  };
 }
 
 async function Profile({ params }: { params: PageProps<"/find-a-physician/physician/[slug]">["params"] }) {

@@ -15,7 +15,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/find-a-location/[slug]">): Promise<Metadata> {
   const l = await getLocation((await params).slug);
-  return l ? { title: l.fields.name, description: l.fields.summary } : {};
+  return l ? { title: l.fields.name, description: l.fields.summary, alternates: { types: { "text/markdown": `/find-a-location/${l.fields.slug}.md` } } } : {};
 }
 
 async function LocationDetail({ params }: { params: PageProps<"/find-a-location/[slug]">["params"] }) {
