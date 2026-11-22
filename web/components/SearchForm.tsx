@@ -1,4 +1,5 @@
 import Form from "next/form";
+import Icon from "./Icon";
 import type { FormField } from "@/lib/types";
 
 export type Option = { value: string; label: string };
@@ -24,8 +25,9 @@ export default function SearchForm({ id, action, submitLabel, fields, options = 
           );
         }
         return (
-          <div key={f.name} className="field">
+          <div key={f.name} className={`field ${f.type === "search" && layout === "row" ? "field-search" : ""}`}>
             <label htmlFor={fid} className={layout === "row" ? "visually-hidden" : undefined}>{f.label}</label>
+            {f.type === "search" && layout === "row" && <Icon name="search" />}
             {f.type === "select" ? (
               <select id={fid} name={f.name} defaultValue={values[f.name] || ""}>
                 <option value="">All</option>
