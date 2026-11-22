@@ -3,21 +3,34 @@
 // in-memory log so the ?demo panel shows exactly what would be sent.
 // Client-only (call from effects / event handlers).
 
-/** Every event this site sends. Keep in sync with the Data Cloud website connector schema. */
-export const EVENT_TYPES = {
-  pageView: "Any page (path, pageType, query)",
-  physicianView: "Doctor profile viewed",
-  locationView: "Location page viewed",
-  search: "Directory or site search run",
-  formSubmit: "Submission form sent (form id only, never the fields)",
-  conciergeOpen: "Brand Concierge opened",
-  conciergeTurn: "Concierge chat turn (role + recommended pages, never the chat text)",
-} as const;
-export type EventType = keyof typeof EVENT_TYPES;
+/**
+ * Every event this site sends and its fields: the single source for both track() and the
+ * Data Cloud website connector schema (`npm run sf-schema` → salesforce/web-connector-schema.json).
+ * Data Cloud only accepts Text / Number / DateTime, so booleans are sent as "true"/"false".
+ * After the schema is uploaded, fields can be added but never renamed, retyped or removed.
+ */
+export const EVENTS = {
+  pageView: { label: "Page view", description: "Any page (path, pageType, query)",
+    fields: { path: "Text", query: "Text", pageType: "Text", referrer: "Text" } },
+  physicianView: { label: "Physician view", description: "Doctor profile viewed",
+    fields: { physicianSlug: "Text", physicianName: "Text", specialties: "Text", locationSlug: "Text", onlineScheduling: "Text" } },
+  locationView: { label: "Location view", description: "Location page viewed",
+    fields: { locationSlug: "Text", locationName: "Text", city: "Text", locationTypes: "Text" } },
+  search: { label: "Search", description: "Directory or site search run",
+    fields: { directory: "Text", q: "Text", specialty: "Text", city: "Text", type: "Text", near: "Text", online: "Text", page: "Text", resultCount: "Number" } },
+  formSubmit: { label: "Form submit", description: "Submission form sent (form id only, never the fields)",
+    fields: { formId: "Text" } },
+  conciergeOpen: { label: "Concierge open", description: "Brand Concierge opened", fields: {} },
+  conciergeTurn: { label: "Concierge turn", description: "Concierge chat turn (role + recommended pages, never the chat text)",
+    fields: { role: "Text", recommendationCount: "Number", recommendations: "Text" } },
+} as const satisfies Record<string, { label: string; description: string; fields: Record<string, "Text" | "Number"> }>;
+export type EventType = keyof typeof EVENTS;
+/** Sent on every event, besides what the SDK adds itself (deviceId, eventId, dateTime, sessionId, source*). */
+export const COMMON_FIELDS = { site: "Text" } as const;
 
 export type TrackFields = Record<string, string | number | boolean | undefined>;
 export type Status = "captured" | "queued" | "sent" | "opted-out";
-export interface TrackedEvent { id: number; at: string; eventType: EventType; payload: object; status: Status }
+export interface TrackedEvent { id: number; at: string; eventType: EventType; payload: object; status: Status; undeclared: string[] }
 export type SdkState = "off" | "loading" | "ready" | "opted-out" | "error";
 
 type SFI = {
@@ -88,11 +101,17 @@ export function configureTracking(opts: { site: string; beaconUrl?: string }) {
 
 /** Send one interaction. Undefined/empty fields are dropped; `site` is added to every event. */
 export function track(eventType: EventType, fields: TrackFields = {}) {
-  const clean = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined && v !== ""));
+  const clean = Object.fromEntries(Object.entries(fields)
+    .filter(([, v]) => v !== undefined && v !== "")
+    .map(([k, v]) => [k, typeof v === "boolean" ? String(v) : v]));
+  // Fields missing from the schema are dropped by Data Cloud; flag them in ?demo.
+  const declared: Record<string, string> = EVENTS[eventType].fields;
+  const undeclared = Object.keys(clean).filter((k) => !(k in declared));
   const e: TrackedEvent = {
     id: nextId++, at: new Date().toISOString(), eventType,
     payload: { interaction: { name: eventType, eventType, site, ...clean } },
     status: sdk === "loading" ? "queued" : sdk === "opted-out" ? "opted-out" : "captured",
+    undeclared,
   };
   if (sdk === "ready") send(e);
   log.push(e);

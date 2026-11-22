@@ -413,3 +413,4 @@ label { font-weight: 500; display: block; margin-bottom: 4px; }
 .sf-demo-status.queued { background: #fff4d6; }
 .sf-demo pre { margin: 6px 0 0; padding: 8px; background: var(--gray-50); border-radius: 4px; overflow: auto; font-size: .78rem; }
 .sf-demo .muted { margin: 4px 0; }
+.sf-demo-status.warn { background: #fdecea; }

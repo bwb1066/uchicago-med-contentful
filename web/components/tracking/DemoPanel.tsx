@@ -3,7 +3,7 @@
 // ?demo inspector: lists every tracked event and its Salesforce Interactions payload,
 // whether or not the SDK is configured. ?demo turns it on for the session, ?demo=off hides it.
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { EVENT_TYPES, getLog, getSdkState, getVersion, subscribe, type SdkState } from "@/lib/tracking";
+import { EVENTS, getLog, getSdkState, getVersion, subscribe, type SdkState } from "@/lib/tracking";
 
 const FLAG = "sf_demo";
 const STATE_LABEL: Record<SdkState, string> = {
@@ -52,9 +52,11 @@ export default function DemoPanel() {
                 <details>
                   <summary>
                     <strong>{e.eventType}</strong> <span className={`sf-demo-status ${e.status}`}>{e.status}</span>
+                    {e.undeclared.length > 0 && <span className="sf-demo-status warn">schema</span>}
                     <span className="muted"> {e.at.slice(11, 19)}</span>
                   </summary>
-                  <p className="muted">{EVENT_TYPES[e.eventType]}</p>
+                  <p className="muted">{EVENTS[e.eventType].description}</p>
+                  {e.undeclared.length > 0 && <p className="form-message err">Not in the Data Cloud schema (dropped): {e.undeclared.join(", ")}</p>}
                   <pre>{JSON.stringify(e.payload, null, 2)}</pre>
                 </details>
               </li>

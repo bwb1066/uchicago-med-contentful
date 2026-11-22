@@ -6,7 +6,8 @@
     "scrape": "node scrape/scrape.mjs",
     "model": "node contentful/push-model.mjs",
     "build-content": "node contentful/build-content.mjs",
-    "push-content": "node contentful/push-content.mjs"
+    "push-content": "node contentful/push-content.mjs",
+    "sf-schema": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON salesforce/build-schema.mjs"
   },
   "devDependencies": {
     "contentful-management": "^12.21.0",
