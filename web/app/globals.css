@@ -388,3 +388,7 @@ label { font-weight: 500; display: block; margin-bottom: 4px; }
 @media (min-width: 1536px) {
   .hero-intro > .container { margin-top: calc(var(--hero-h) * -0.16); }
 }
+
+/* concierge trigger: sparkle + "Ask AI" pill */
+.concierge-bubble { width: auto; height: 52px; padding: 0 22px 0 18px; gap: 10px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 1.05rem; }
+.concierge-bubble svg { width: 24px; height: 24px; flex: none; }
