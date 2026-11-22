@@ -329,7 +329,8 @@ entry('page', 'page-search', {
 
 // ---- site settings ----
 const logo = manifest.find((m) => m.file === 'ucm-logo-horizontal.png');
-const badges = manifest.filter((m) => /usnwr-badge|image-37/.test(m.file));
+// Footer order: national Best Hospitals badge, then the regional one
+const badges = ['usnwr-badge', 'image-37'].map((k) => manifest.find((m) => m.file.includes(k))).filter(Boolean);
 entry('siteSettings', 'site-settings', {
   siteName: 'UChicago Medicine',
   logo: assetFor(logo?.sourceUrl, 'UChicago Medicine'),

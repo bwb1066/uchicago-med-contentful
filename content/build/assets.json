@@ -960,19 +960,19 @@
   "description": "At the Forefront - UChicago Medicine"
  },
  {
-  "id": "img-87dac644be1e7f9d",
-  "file": "image-37.png",
-  "contentType": "image/png",
-  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/header-and-footer-images/image-37.png",
-  "title": "USNWR Regional Hospital Badge",
-  "description": "USNWR Regional Hospital Badge"
- },
- {
   "id": "img-488f58b7612a3180",
   "file": "usnwr-badge-ranked10spc-2026-2027.png",
   "contentType": "image/png",
   "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/header-and-footer-images/usnwr-badge-ranked10spc-2026-2027.png",
   "title": "U.S. News & World Report Best Hospitals badge",
   "description": "U.S. News & World Report Best Hospitals badge"
+ },
+ {
+  "id": "img-87dac644be1e7f9d",
+  "file": "image-37.png",
+  "contentType": "image/png",
+  "sourceUrl": "https://edge.sitecorecloud.io/unichicagomc-81nbqnb3/media/header-and-footer-images/image-37.png",
+  "title": "USNWR Regional Hospital Badge",
+  "description": "USNWR Regional Hospital Badge"
  }
 ]
