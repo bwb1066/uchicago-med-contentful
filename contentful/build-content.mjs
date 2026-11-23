@@ -348,6 +348,8 @@ entry('siteSettings', 'site-settings', {
   searchForm: siteSearch,
   copyright: '© 2026 The University of Chicago Medical Center. All rights reserved.',
   conciergeSiteKey: 'uchicago-medicine',
+  // Data Cloud > Websites & Mobile Apps > "UChicago Medicine Replica" connector script (public, not a secret)
+  salesforceBeaconUrl: 'https://cdn.c360a.salesforce.com/beacon/c360a/530f6261-1c77-45d7-8ca2-dc6065bf34fd/scripts/c360a.min.js',
 });
 
 const out = [...entries.values()];

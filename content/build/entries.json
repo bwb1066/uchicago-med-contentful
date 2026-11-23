@@ -33281,6 +33281,9 @@
    },
    "conciergeSiteKey": {
     "en-US": "uchicago-medicine"
+   },
+   "salesforceBeaconUrl": {
+    "en-US": "https://cdn.c360a.salesforce.com/beacon/c360a/530f6261-1c77-45d7-8ca2-dc6065bf34fd/scripts/c360a.min.js"
    }
   }
  }
