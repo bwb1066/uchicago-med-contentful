@@ -4,7 +4,7 @@
 import { createClient, type ContentfulClientApi } from "contentful";
 import { cacheLife, cacheTag } from "next/cache";
 import { draftMode } from "next/headers";
-import type { Location, Page, Physician, SiteSettings, Specialty } from "./types";
+import type { Location, Page, Persona, PersonaOption, Physician, SiteSettings, Specialty } from "./types";
 
 const space = process.env.CONTENTFUL_SPACE_ID!;
 const environment = process.env.CONTENTFUL_ENVIRONMENT || "master";
@@ -46,6 +46,16 @@ export async function getPage(slug: string) {
   tag();
   const { items } = await entries<Page>({ content_type: "page", "fields.slug": slug, include: 4, limit: 1 });
   return items[0];
+}
+
+/** Personas for the ?demo switcher: "general" first, then by label. */
+export async function getPersonas(): Promise<PersonaOption[]> {
+  "use cache";
+  tag();
+  const { items } = await entries<Persona>({ content_type: "persona", select: "fields.key,fields.label,fields.note", order: "fields.label", limit: 50 });
+  return items
+    .map((p) => ({ key: p.fields.key, label: p.fields.label, note: p.fields.note }))
+    .sort((a, b) => Number(b.key === "general") - Number(a.key === "general"));
 }
 
 export async function getPhysician(slug: string) {

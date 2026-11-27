@@ -267,6 +267,86 @@ const siteSearch = entry('form', 'form-site-search', {
   submitLabel: 'Search', resultsPath: '/search',
 });
 
+// ---- personas (demo personalization: ?demo panel switcher / ?persona=<key>) ----
+const doc = (slug) => link(makeId('phys', slug));
+const loc = (prefix) => {
+  const hit = [...locationIds.keys()].find((k) => k.startsWith(`/find-a-location/${prefix}`));
+  if (!hit) throw new Error(`persona location not found: ${prefix}`);
+  return locationIds.get(hit);
+};
+const MYCHART = 'https://mychart.uchospitals.edu/mychart/Authentication/Login?';
+const step = (key, heading, body, linkLabel, linkUrl) => entry('card', makeId('card-persona', key), {
+  heading, body: rich(`<p>${body}</p>`), linkLabel, linkUrl,
+});
+const PERSONAS = [
+  {
+    key: 'general', label: 'General', note: 'Default view for every visitor',
+    headline: 'Care for every stage of life',
+    intro: 'Primary care doctors and convenient locations across Chicagoland and Northwest Indiana.',
+    actions: [
+      step('general-doctor', 'Find a primary care doctor', 'Build a relationship with a doctor who knows your health history.', 'Search primary care', '/find-a-physician?specialty=primary-care'),
+      step('general-location', 'Care close to home', 'Primary care and pediatric offices near where you live and work.', 'Find a location', '/find-a-location?type=Primary%20Care'),
+      step('general-mychart', 'Manage your health online', 'Message your care team, see test results and schedule visits in MyChart.', 'Log in to MyChart', MYCHART),
+    ],
+    physicians: ['linda-boxum', 'pooja-nair', 'kari-tyler', 'amirah-hill'],
+    locations: ['uchicago-medicine-south-loop', 'uchicago-medicine-river-east', 'uchicago-medicine-orland-park'],
+  },
+  {
+    key: 'caregiver', label: 'Caregiver', note: 'Caring for a parent or loved one',
+    headline: 'Support for you and the person you care for',
+    intro: 'Coordinating appointments, medications and specialists for someone you love is a lot. Start with doctors who focus on aging, memory and comfort, and keep their care organized in one place.',
+    actions: [
+      step('caregiver-geriatrics', 'Care for older adults', 'Geriatric specialists look at the whole person: medications, memory, mobility and everyday function.', 'Explore geriatric care', '/conditions-services/geriatrics/geriatrics-services'),
+      step('caregiver-palliative', 'Comfort and support', 'Palliative care adds a layer of support for serious illness, for patients and the families caring for them.', 'Learn about palliative care', '/conditions-services/palliative-care'),
+      step('caregiver-mychart', 'Help manage their care online', 'Ask about MyChart proxy access to see a loved one\'s appointments and message their care team.', 'Log in to MyChart', MYCHART),
+    ],
+    physicians: ['effie-mathew', 'alexandra-nee', 'bhamini-patel', 'abigail-entz'],
+    locations: ['uchicago-medicine-senior-care-south-shore', 'uchicago-medicine-duchossois-center-for-advanc', 'uchicago-medicine-kenwood'],
+  },
+  {
+    key: 'cancer', label: 'Cancer patient', note: 'Newly diagnosed or in treatment',
+    headline: 'Cancer care built around you',
+    intro: 'Meet oncologists who treat your type of cancer, and find a cancer center close to home.',
+    actions: [
+      step('cancer-care', 'Cancer care at UChicago Medicine', 'Learn about cancer types, treatments and clinical trials.', 'Explore cancer care', '/cancer'),
+      step('cancer-doctor', 'Find an oncologist', 'Search hematology and oncology specialists by location and availability.', 'Search oncologists', '/find-a-physician?specialty=hematology-and-oncology'),
+      step('cancer-gyn', 'Gynecologic cancers', 'Specialized care for ovarian, uterine, cervical and other gynecologic cancers.', 'Learn more', '/cancer/types-treatments/gynecologic-cancers'),
+    ],
+    physicians: ['irene-ma', 'may-chen', 'alexandra-noveihed', 'gary-altwerger'],
+    locations: ['uchicago-medicine-comprehensive-cancer-center-', 'uchicago-medicine-adventhealth-hinsdale-cancer', 'uchicago-medicine-cancer-care-at-silver-cross-'],
+  },
+  {
+    key: 'expecting', label: 'Expecting parent', note: 'Pregnancy, birth and baby\'s first doctor',
+    headline: 'From pregnancy to your baby\'s first checkup',
+    intro: 'Find an OB/GYN for your pregnancy, a place to deliver, and a pediatrician for after.',
+    actions: [
+      step('expecting-obgyn', 'Find an OB/GYN', 'Obstetricians and gynecologists for prenatal care, delivery and beyond.', 'Search OB/GYNs', '/find-a-physician?specialty=obgyn'),
+      step('expecting-birth', 'Where to deliver', 'Family birth centers in Hyde Park and Harvey.', 'See birth centers', '/find-a-location?q=Family%20Birth%20Center'),
+      step('expecting-peds', 'Choose a pediatrician', 'Pick your baby\'s doctor before your due date.', 'Search pediatricians', '/find-a-physician?specialty=pediatrics'),
+    ],
+    physicians: ['jessica-long', 'christin-hackney', 'karen-bernstein', 'lestella-bivens'],
+    locations: ['uchicago-medicine-family-birth-center-hyde-par', 'uchicago-medicine-family-birth-center---harvey', 'uchicago-medicine-dearborn-station'],
+  },
+  {
+    key: 'heart', label: 'Heart health', note: 'Heart disease or risk factors',
+    headline: 'Expert heart and vascular care',
+    intro: 'Cardiologists for prevention, diagnosis and treatment, at locations across the region.',
+    actions: [
+      step('heart-care', 'Heart and vascular care', 'Conditions we treat, from high blood pressure to valve disease.', 'Explore heart care', '/conditions-services/heart-vascular'),
+      step('heart-doctor', 'Find a cardiologist', 'Search heart specialists by location and online scheduling.', 'Search cardiologists', '/find-a-physician?specialty=cardiology'),
+      step('heart-location', 'Heart care near you', 'Cardiology clinics in Chicago, the suburbs and Northwest Indiana.', 'Find a location', '/find-a-location?q=cardiology'),
+    ],
+    physicians: ['andrew-putnam', 'jay-shah', 'kathleen-drinan', 'manar-jbara'],
+    locations: ['uchicago-medicine-center-for-care-and-discover', 'uchicago-medicine-at-methodist-hospital-merril', 'uchicago-medicine-at-prairie-heart-institute'],
+  },
+];
+const personaSpotlight = entry('personaSpotlight', 'persona-spotlight-home', {
+  title: 'Recommended for you',
+  personas: PERSONAS.map((p) => entry('persona', makeId('persona', p.key), {
+    ...p, physicians: p.physicians.map(doc), locations: p.locations.map(loc),
+  })),
+});
+
 // ---- homepage ----
 const home = readJson(path.join(RAW, 'home.json'));
 const comps = [];
@@ -302,7 +382,7 @@ const grid = entry('cardGrid', 'grid-home-care', {
 const meta = (file) => readJson(path.join(RAW, file)).route.fields;
 const hm = meta('home.json');
 entry('page', 'page-home', {
-  title: 'Home', slug: 'home', seoTitle: val(hm['Meta Title']), seoDescription: val(hm['Meta Description']), sections: [hero, grid],
+  title: 'Home', slug: 'home', seoTitle: val(hm['Meta Title']), seoDescription: val(hm['Meta Description']), sections: [hero, personaSpotlight, grid],
 });
 const pm = meta('find-a-physician.json');
 entry('page', 'page-find-a-physician', {

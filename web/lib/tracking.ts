@@ -23,6 +23,8 @@ export const EVENTS = {
   conciergeOpen: { label: "Concierge open", description: "Brand Concierge opened", fields: {} },
   conciergeTurn: { label: "Concierge turn", description: "Concierge chat turn (role + recommended pages, never the chat text)",
     fields: { role: "Text", recommendationCount: "Number", recommendations: "Text" } },
+  personaSelect: { label: "Persona select", description: "Demo persona switched (?demo panel or ?persona= link)",
+    fields: { persona: "Text", source: "Text" } },
 } as const satisfies Record<string, { label: string; description: string; fields: Record<string, "Text" | "Number"> }>;
 export type EventType = keyof typeof EVENTS;
 /** Sent on every event, besides what the SDK adds itself (deviceId, eventId, dateTime, sessionId, source*). */

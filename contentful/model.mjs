@@ -1,5 +1,5 @@
 /*
- * Content model for the replica: 21 content types (Free plan cap is 25).
+ * Content model for the replica: 24 content types (Free plan cap is 25).
  *
  * Each type is { id, name, displayField, description, fields: [...] }.
  * Field helpers return CMA field JSON plus an optional `widget` that
@@ -7,7 +7,7 @@
  */
 
 const SECTION_TYPES = ['hero', 'cardGrid', 'richTextSection', 'accordion', 'tabs', 'carousel',
-  'quote', 'video', 'banner', 'formBlock', 'directorySearch'];
+  'quote', 'video', 'banner', 'formBlock', 'directorySearch', 'personaSpotlight'];
 
 const f = (id, name, type, extra = {}) => ({ id, name, type, localized: false, required: false, validations: [], disabled: false, omitted: false, ...extra });
 
@@ -179,6 +179,26 @@ export const CONTENT_TYPES = [
       symbol('directory', 'Directory', { required: true, options: ['physicians', 'locations', 'all'] }),
       ref('form', 'Search form', 'form'),
       int('pageSize', 'Results per page', { defaultValue: { 'en-US': 12 } }),
+    ],
+  },
+
+  {
+    id: 'personaSpotlight', name: 'Persona spotlight', displayField: 'title',
+    description: 'Recommendations that switch with the visitor\'s persona (picked in the ?demo panel or with ?persona=<key>). The "general" persona is what everyone else sees.',
+    fields: [symbol('title', 'Eyebrow title'), refs('personas', 'Personas', 'persona')],
+  },
+  {
+    id: 'persona', name: 'Persona', displayField: 'label',
+    description: 'An audience the site can personalize for. Key "general" is the default view.',
+    fields: [
+      symbol('key', 'Key', { required: true, unique: true, regexp: '^[a-z][a-z0-9-]*$' }),
+      symbol('label', 'Label', { required: true }),
+      symbol('note', 'Demo panel note'),
+      symbol('headline', 'Headline', { required: true }),
+      text('intro', 'Intro'),
+      refs('actions', 'Next steps', 'card'),
+      refs('physicians', 'Featured doctors', 'physician'),
+      refs('locations', 'Featured locations', 'location'),
     ],
   },
 

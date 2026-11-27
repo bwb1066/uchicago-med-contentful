@@ -49,3 +49,10 @@ export type Physician = Entry<{
   phone?: string; acceptingNewPatients?: boolean; onlineScheduling?: boolean; pediatric?: boolean; gender?: string; languages?: string[]; bio?: Document;
   medicalEducation?: string; residency?: string; fellowship?: string; boardCertifications?: string;
 }>;
+
+export type Persona = Entry<{
+  key: string; label: string; note?: string; headline: string; intro?: string;
+  actions?: Card[]; physicians?: Physician[]; locations?: Location[];
+}>;
+/** What the ?demo panel needs to list personas. */
+export type PersonaOption = { key: string; label: string; note?: string };

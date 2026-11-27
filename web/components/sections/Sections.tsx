@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Hero, { type HeroFields } from "./Hero";
 import CardGrid, { type CardGridFields } from "./CardGrid";
 import DirectorySearch, { type DirectoryFields } from "./DirectorySearch";
+import PersonaSpotlight, { type PersonaSpotlightFields } from "./PersonaSpotlight";
 import TabsShell from "./Tabs";
 import { Accordion, Banner, FormBlock, Quote, RichTextSection, Video } from "./Generic";
 import CtfImage from "../CtfImage";
@@ -28,6 +29,7 @@ export default function Sections({ sections, searchParams }: { sections?: Sectio
           case "video": return <Video key={id} id={id} fields={fields} />;
           case "banner": return <Banner key={id} id={id} fields={fields} />;
           case "formBlock": return <FormBlock key={id} id={id} fields={fields} />;
+          case "personaSpotlight": return <PersonaSpotlight key={id} id={id} fields={fields as PersonaSpotlightFields} />;
           case "tabs":
           case "carousel": {
             const items: Card[] = fields.items || fields.slides || [];

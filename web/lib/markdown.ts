@@ -4,7 +4,7 @@ import { BLOCKS, INLINES, MARKS, type Block, type Document, type Inline, type Te
 import { getFilterOptions, getLocation, getPage, getPhysician, getPhysiciansAtLocation, searchAll, searchLocations, searchPhysicians, type SearchParams } from "./contentful";
 import { href } from "./links";
 import { SITE_URL } from "./site";
-import type { Asset, Card, Form, Location, Physician, Section } from "./types";
+import type { Asset, Card, Form, Location, Persona, Physician, Section } from "./types";
 
 type Node = Block | Inline | Text;
 
@@ -126,6 +126,18 @@ function cardMd(c: Card, level = "###") {
   );
 }
 
+/** Every persona variant, so agents see what each audience is shown (the HTML page shows one at a time). */
+function personaMd(p: Persona) {
+  const f = p.fields;
+  return join(
+    `### ${f.key === "general" ? f.headline : `For ${f.label.toLowerCase()} visitors: ${f.headline}`}`,
+    f.intro,
+    ...(f.actions || []).map((c) => cardMd(c, "####")),
+    f.physicians?.length && join("#### Doctors", f.physicians.map(physicianLine).join("\n")),
+    f.locations?.length && join("#### Locations", f.locations.map(locationLine).join("\n")),
+  );
+}
+
 type DirectoryFields = { title: string; intro?: string; directory: "physicians" | "locations" | "all"; pageSize?: number };
 
 async function directoryMd(f: DirectoryFields, params: SearchParams) {
@@ -216,6 +228,9 @@ async function sectionsMd(sections: Section[] = [], params: SearchParams) {
         break;
       case "formBlock":
         if (f.form) out.push(join(f.title && `## ${f.title}`, f.intro, formMd(f.form)));
+        break;
+      case "personaSpotlight":
+        out.push(join(f.title && `## ${f.title}`, ...((f.personas || []) as Persona[]).map(personaMd)));
         break;
       case "directorySearch":
         out.push(await directoryMd(f, params));

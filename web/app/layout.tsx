@@ -7,7 +7,7 @@ import ConciergeBubble from "@/components/ConciergeBubble";
 import Preview from "@/components/Preview";
 import Tracking from "@/components/tracking/Tracking";
 import DemoPanel from "@/components/tracking/DemoPanel";
-import { getSiteSettings } from "@/lib/contentful";
+import { getPersonas, getSiteSettings } from "@/lib/contentful";
 import { SITE_HOST, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const settings = await getSiteSettings();
+  const [settings, personas] = await Promise.all([getSiteSettings(), getPersonas()]);
   return (
     <html lang="en" className={sans.variable}>
       <body>
@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         {settings && <Footer settings={settings} />}
         <Suspense><Tracking site={SITE_HOST} beaconUrl={settings?.fields.salesforceBeaconUrl} /></Suspense>
-        <DemoPanel />
+        <DemoPanel personas={personas} />
         {settings?.fields.conciergeSiteKey && <ConciergeBubble siteKey={settings.fields.conciergeSiteKey} siteName={settings.fields.siteName} />}
       </body>
     </html>

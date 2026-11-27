@@ -30876,6 +30876,1094 @@
   }
  },
  {
+  "id": "card-persona-general-doctor",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Find a primary care doctor"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Build a relationship with a doctor who knows your health history.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Search primary care"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-physician?specialty=primary-care"
+   }
+  }
+ },
+ {
+  "id": "card-persona-general-location",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Care close to home"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Primary care and pediatric offices near where you live and work.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Find a location"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-location?type=Primary%20Care"
+   }
+  }
+ },
+ {
+  "id": "card-persona-general-mychart",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Manage your health online"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Message your care team, see test results and schedule visits in MyChart.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Log in to MyChart"
+   },
+   "linkUrl": {
+    "en-US": "https://mychart.uchospitals.edu/mychart/Authentication/Login?"
+   }
+  }
+ },
+ {
+  "id": "card-persona-caregiver-geriatrics",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Care for older adults"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Geriatric specialists look at the whole person: medications, memory, mobility and everyday function.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Explore geriatric care"
+   },
+   "linkUrl": {
+    "en-US": "/conditions-services/geriatrics/geriatrics-services"
+   }
+  }
+ },
+ {
+  "id": "card-persona-caregiver-palliative",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Comfort and support"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Palliative care adds a layer of support for serious illness, for patients and the families caring for them.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Learn about palliative care"
+   },
+   "linkUrl": {
+    "en-US": "/conditions-services/palliative-care"
+   }
+  }
+ },
+ {
+  "id": "card-persona-caregiver-mychart",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Help manage their care online"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Ask about MyChart proxy access to see a loved one's appointments and message their care team.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Log in to MyChart"
+   },
+   "linkUrl": {
+    "en-US": "https://mychart.uchospitals.edu/mychart/Authentication/Login?"
+   }
+  }
+ },
+ {
+  "id": "card-persona-cancer-care",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Cancer care at UChicago Medicine"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Learn about cancer types, treatments and clinical trials.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Explore cancer care"
+   },
+   "linkUrl": {
+    "en-US": "/cancer"
+   }
+  }
+ },
+ {
+  "id": "card-persona-cancer-doctor",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Find an oncologist"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Search hematology and oncology specialists by location and availability.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Search oncologists"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-physician?specialty=hematology-and-oncology"
+   }
+  }
+ },
+ {
+  "id": "card-persona-cancer-gyn",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Gynecologic cancers"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Specialized care for ovarian, uterine, cervical and other gynecologic cancers.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Learn more"
+   },
+   "linkUrl": {
+    "en-US": "/cancer/types-treatments/gynecologic-cancers"
+   }
+  }
+ },
+ {
+  "id": "card-persona-expecting-obgyn",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Find an OB/GYN"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Obstetricians and gynecologists for prenatal care, delivery and beyond.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Search OB/GYNs"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-physician?specialty=obgyn"
+   }
+  }
+ },
+ {
+  "id": "card-persona-expecting-birth",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Where to deliver"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Family birth centers in Hyde Park and Harvey.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "See birth centers"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-location?q=Family%20Birth%20Center"
+   }
+  }
+ },
+ {
+  "id": "card-persona-expecting-peds",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Choose a pediatrician"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Pick your baby's doctor before your due date.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Search pediatricians"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-physician?specialty=pediatrics"
+   }
+  }
+ },
+ {
+  "id": "card-persona-heart-care",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Heart and vascular care"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Conditions we treat, from high blood pressure to valve disease.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Explore heart care"
+   },
+   "linkUrl": {
+    "en-US": "/conditions-services/heart-vascular"
+   }
+  }
+ },
+ {
+  "id": "card-persona-heart-doctor",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Find a cardiologist"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Search heart specialists by location and online scheduling.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Search cardiologists"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-physician?specialty=cardiology"
+   }
+  }
+ },
+ {
+  "id": "card-persona-heart-location",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Heart care near you"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Cardiology clinics in Chicago, the suburbs and Northwest Indiana.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Find a location"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-location?q=cardiology"
+   }
+  }
+ },
+ {
+  "id": "persona-general",
+  "contentType": "persona",
+  "fields": {
+   "key": {
+    "en-US": "general"
+   },
+   "label": {
+    "en-US": "General"
+   },
+   "note": {
+    "en-US": "Default view for every visitor"
+   },
+   "headline": {
+    "en-US": "Care for every stage of life"
+   },
+   "intro": {
+    "en-US": "Primary care doctors and convenient locations across Chicagoland and Northwest Indiana."
+   },
+   "actions": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-general-doctor"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-general-location"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-general-mychart"
+      }
+     }
+    ]
+   },
+   "physicians": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-linda-boxum"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-pooja-nair"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-kari-tyler"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-amirah-hill"
+      }
+     }
+    ]
+   },
+   "locations": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-south-loop"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-river-east"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-orland-park"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "persona-caregiver",
+  "contentType": "persona",
+  "fields": {
+   "key": {
+    "en-US": "caregiver"
+   },
+   "label": {
+    "en-US": "Caregiver"
+   },
+   "note": {
+    "en-US": "Caring for a parent or loved one"
+   },
+   "headline": {
+    "en-US": "Support for you and the person you care for"
+   },
+   "intro": {
+    "en-US": "Coordinating appointments, medications and specialists for someone you love is a lot. Start with doctors who focus on aging, memory and comfort, and keep their care organized in one place."
+   },
+   "actions": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-caregiver-geriatrics"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-caregiver-palliative"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-caregiver-mychart"
+      }
+     }
+    ]
+   },
+   "physicians": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-effie-mathew"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-alexandra-nee"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-bhamini-patel"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-abigail-entz"
+      }
+     }
+    ]
+   },
+   "locations": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-senior-care-south-shore"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-duchossois-center-for-advanced-f261b0b078"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-kenwood"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "persona-cancer",
+  "contentType": "persona",
+  "fields": {
+   "key": {
+    "en-US": "cancer"
+   },
+   "label": {
+    "en-US": "Cancer patient"
+   },
+   "note": {
+    "en-US": "Newly diagnosed or in treatment"
+   },
+   "headline": {
+    "en-US": "Cancer care built around you"
+   },
+   "intro": {
+    "en-US": "Meet oncologists who treat your type of cancer, and find a cancer center close to home."
+   },
+   "actions": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-cancer-care"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-cancer-doctor"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-cancer-gyn"
+      }
+     }
+    ]
+   },
+   "physicians": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-irene-ma"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-may-chen"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-alexandra-noveihed"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-gary-altwerger"
+      }
+     }
+    ]
+   },
+   "locations": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-comprehensive-cancer-center-at-2e834dedcf"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-adventhealth-hinsdale-cancer"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-cancer-care-at-silver-cross-ho-2791043ff5"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "persona-expecting",
+  "contentType": "persona",
+  "fields": {
+   "key": {
+    "en-US": "expecting"
+   },
+   "label": {
+    "en-US": "Expecting parent"
+   },
+   "note": {
+    "en-US": "Pregnancy, birth and baby's first doctor"
+   },
+   "headline": {
+    "en-US": "From pregnancy to your baby's first checkup"
+   },
+   "intro": {
+    "en-US": "Find an OB/GYN for your pregnancy, a place to deliver, and a pediatrician for after."
+   },
+   "actions": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-expecting-obgyn"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-expecting-birth"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-expecting-peds"
+      }
+     }
+    ]
+   },
+   "physicians": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-jessica-long"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-christin-hackney"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-karen-bernstein"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-lestella-bivens"
+      }
+     }
+    ]
+   },
+   "locations": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-family-birth-center-hyde-park"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-family-birth-center-harvey"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-dearborn-station"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "persona-heart",
+  "contentType": "persona",
+  "fields": {
+   "key": {
+    "en-US": "heart"
+   },
+   "label": {
+    "en-US": "Heart health"
+   },
+   "note": {
+    "en-US": "Heart disease or risk factors"
+   },
+   "headline": {
+    "en-US": "Expert heart and vascular care"
+   },
+   "intro": {
+    "en-US": "Cardiologists for prevention, diagnosis and treatment, at locations across the region."
+   },
+   "actions": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-heart-care"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-heart-doctor"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-heart-location"
+      }
+     }
+    ]
+   },
+   "physicians": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-andrew-putnam"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-jay-shah"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-kathleen-drinan"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-manar-jbara"
+      }
+     }
+    ]
+   },
+   "locations": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-center-for-care-and-discovery-hyde-park"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-at-methodist-hospital-merrillville"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-at-prairie-heart-institute"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "persona-spotlight-home",
+  "contentType": "personaSpotlight",
+  "fields": {
+   "title": {
+    "en-US": "Recommended for you"
+   },
+   "personas": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "persona-general"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "persona-caregiver"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "persona-cancer"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "persona-expecting"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "persona-heart"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
   "id": "hero-home",
   "contentType": "hero",
   "fields": {
@@ -31092,6 +32180,13 @@
        "type": "Link",
        "linkType": "Entry",
        "id": "hero-home"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "persona-spotlight-home"
       }
      },
      {

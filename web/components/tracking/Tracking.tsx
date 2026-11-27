@@ -6,6 +6,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { configureTracking, pageType, track } from "@/lib/tracking";
+import { setPersona } from "@/lib/persona";
 
 type ConciergeDetail = { role?: string; recommendations?: { url?: string; title?: string }[] };
 
@@ -13,6 +14,8 @@ export default function Tracking({ site, beaconUrl }: { site: string; beaconUrl?
   const path = usePathname();
   const params = new URLSearchParams(useSearchParams());
   params.delete("demo"); // the inspector flag is not visitor behavior
+  const personaParam = params.get("persona"); // ?persona=<key> sets the demo persona (tracked as personaSelect)
+  params.delete("persona");
   const query = params.toString();
 
   useEffect(() => configureTracking({ site, beaconUrl }), [site, beaconUrl]);
@@ -20,6 +23,10 @@ export default function Tracking({ site, beaconUrl }: { site: string; beaconUrl?
   useEffect(() => {
     track("pageView", { path, query, pageType: pageType(path), referrer: document.referrer || undefined });
   }, [path, query]);
+
+  useEffect(() => {
+    if (personaParam) setPersona(personaParam, "url");
+  }, [personaParam]);
 
   useEffect(() => {
     // Chat text can hold health details, so only the turn and the pages recommended are tracked.

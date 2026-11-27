@@ -1,9 +1,12 @@
 "use client";
 
-// ?demo inspector: lists every tracked event and its Salesforce Interactions payload,
-// whether or not the SDK is configured. ?demo turns it on for the session, ?demo=off hides it.
+// ?demo inspector: a persona switcher (re-renders persona-aware sections like "Recommended
+// for you") plus every tracked event and its Salesforce Interactions payload, whether or not
+// the SDK is configured. ?demo turns it on for the session, ?demo=off hides it.
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { EVENTS, getLog, getSdkState, getVersion, subscribe, type SdkState } from "@/lib/tracking";
+import { getPersona, getServerPersona, setPersona, subscribePersona } from "@/lib/persona";
+import type { PersonaOption } from "@/lib/types";
 
 const FLAG = "sf_demo";
 const STATE_LABEL: Record<SdkState, string> = {
@@ -30,20 +33,36 @@ function useDemoFlag() {
   return on;
 }
 
-export default function DemoPanel() {
+export default function DemoPanel({ personas = [] }: { personas?: PersonaOption[] }) {
   const on = useDemoFlag();
   const [open, setOpen] = useState(true);
   const version = useSyncExternalStore(subscribe, getVersion, () => 0);
+  const persona = useSyncExternalStore(subscribePersona, getPersona, getServerPersona) || "general";
   if (!on) return null;
+  const activeLabel = personas.find((p) => p.key === persona)?.label;
   const log = getLog();
   const state = getSdkState();
   return (
     <aside className={`sf-demo ${open ? "open" : ""}`} aria-label="Tracking inspector" data-version={version}>
       <button type="button" className="sf-demo-toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
-        Data Cloud events <span className="sf-demo-count">{log.length}</span>
+        Demo{activeLabel && persona !== "general" ? ` · ${activeLabel}` : ""} <span className="sf-demo-count">{log.length} events</span>
       </button>
       {open && (
         <div className="sf-demo-body">
+          {personas.length > 0 && (
+            <fieldset className="sf-demo-personas">
+              <legend>View the site as</legend>
+              {personas.map((p) => (
+                <button
+                  key={p.key} type="button" aria-pressed={persona === p.key}
+                  className={persona === p.key ? "is-on" : undefined} onClick={() => setPersona(p.key, "demo")}
+                >
+                  {p.label}{p.note && <small>{p.note}</small>}
+                </button>
+              ))}
+            </fieldset>
+          )}
+          <h4 className="sf-demo-heading">Data Cloud events</h4>
           <p className={`sf-demo-state ${state}`}>{STATE_LABEL[state]}</p>
           {log.length === 0 && <p className="muted">No events yet.</p>}
           <ol reversed>
