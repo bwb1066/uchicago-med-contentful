@@ -32,4 +32,6 @@ export function setPersona(key: string, source: "demo" | "url") {
   }
   listeners.forEach((fn) => fn());
   track("personaSelect", { persona: next || "general", source });
+  // Visit alerts (VisitBeacon) report this as a block event.
+  document.dispatchEvent(new CustomEvent("beacon:event", { detail: { label: `Persona: ${next || "general"}` } }));
 }

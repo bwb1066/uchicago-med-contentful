@@ -7,6 +7,7 @@ import ConciergeBubble from "@/components/ConciergeBubble";
 import Preview from "@/components/Preview";
 import Tracking from "@/components/tracking/Tracking";
 import DemoPanel from "@/components/tracking/DemoPanel";
+import VisitBeacon from "@/components/tracking/VisitBeacon";
 import { getPersonas, getSiteSettings } from "@/lib/contentful";
 import { SITE_HOST, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -30,6 +31,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         {settings && <Footer settings={settings} />}
         <Suspense><Tracking site={SITE_HOST} beaconUrl={settings?.fields.salesforceBeaconUrl} /></Suspense>
+        <Suspense><VisitBeacon host={SITE_HOST} /></Suspense>
         <DemoPanel personas={personas} />
         {settings?.fields.conciergeSiteKey && <ConciergeBubble siteKey={settings.fields.conciergeSiteKey} siteName={settings.fields.siteName} />}
       </body>
