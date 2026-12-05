@@ -20,7 +20,7 @@ export const EVENTS = {
     fields: { directory: "Text", q: "Text", specialty: "Text", city: "Text", type: "Text", near: "Text", online: "Text", page: "Text", resultCount: "Number" } },
   formSubmit: { label: "Form submit", description: "Submission form sent (form id only, never the fields)",
     fields: { formId: "Text" } },
-  conciergeOpen: { label: "Concierge open", description: "Brand Concierge opened", fields: {} },
+  conciergeOpen: { label: "Concierge open", description: "Brand Chat opened", fields: {} },
   conciergeTurn: { label: "Concierge turn", description: "Concierge chat turn (role + recommended pages, never the chat text)",
     fields: { role: "Text", recommendationCount: "Number", recommendations: "Text" } },
   personaSelect: { label: "Persona select", description: "Demo persona switched (?demo panel or ?persona= link)",

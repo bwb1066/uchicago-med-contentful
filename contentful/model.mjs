@@ -65,7 +65,7 @@ export const CONTENT_TYPES = [
       ref('newsletterForm', 'Newsletter form', 'form'),
       symbol('copyright', 'Copyright line'),
       ref('searchForm', 'Header search form', 'form'),
-      symbol('conciergeSiteKey', 'Brand Concierge site key'),
+      symbol('conciergeSiteKey', 'Brand Chat site key'),
       // Data Cloud > Websites & Mobile Apps > connector > Integration Guide. Empty = tracking off (?demo still shows events).
       symbol('salesforceBeaconUrl', 'Salesforce Interactions SDK beacon URL', { regexp: '^https://\\S+\\.js$' }),
     ],

@@ -65,7 +65,7 @@ export default function VisitBeacon({ host }: { host: string }) {
         const l = (e as CustomEvent<{ label?: string }>).detail?.label;
         if (l) send("event", { label: l });
       });
-      on(document, "brand-concierge:message", (e) => {
+      on(document, "brand-chat:message", (e) => {
         if ((e as CustomEvent<{ role?: string }>).detail?.role === "user") send("prompt");
       });
       on(window, "pagehide", () => send("leave"));

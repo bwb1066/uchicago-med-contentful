@@ -1,7 +1,7 @@
 "use client";
 
 // Loads the Salesforce Interactions SDK (when Site settings has a beacon URL),
-// sends a pageView on every route change and tracks Brand Concierge chat turns.
+// sends a pageView on every route change and tracks Brand Chat turns.
 // Render inside <Suspense> (usePathname/useSearchParams).
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
@@ -35,8 +35,8 @@ export default function Tracking({ site, beaconUrl }: { site: string; beaconUrl?
       const recs = (d.recommendations || []).map((r) => r.url || r.title).filter(Boolean);
       track("conciergeTurn", { role: d.role, recommendationCount: recs.length, recommendations: recs.slice(0, 5).join(" | ") });
     };
-    document.addEventListener("brand-concierge:message", onTurn);
-    return () => document.removeEventListener("brand-concierge:message", onTurn);
+    document.addEventListener("brand-chat:message", onTurn);
+    return () => document.removeEventListener("brand-chat:message", onTurn);
   }, []);
 
   return null;

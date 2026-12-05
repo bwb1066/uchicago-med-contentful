@@ -1,13 +1,13 @@
 "use client";
 
-// Brand Concierge trigger: floating sparkle bubble, lower-right corner.
+// Brand Chat trigger: floating sparkle bubble, lower-right corner.
 // Lazy-loads the shared multi-tenant widget on first click; the site key
 // comes from the Site settings entry in Contentful.
 import { useRef } from "react";
 import { track } from "@/lib/tracking";
 
-const WIDGET_BASE = "https://bwb1066.github.io/brand-concierge/widget/";
-const WIDGET_URL = `${WIDGET_BASE}brand-concierge.js?v=commerce3`;
+const WIDGET_BASE = "https://bwb1066.github.io/brand-chat/widget/";
+const WIDGET_URL = `${WIDGET_BASE}brand-chat.js?v=commerce3`;
 const SUPABASE_URL = "https://cyjquwhkmzyedkwuaffc.supabase.co";
 // Public Supabase anon key for the shared backend (client-exposed by design; access is governed by RLS).
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN5anF1d2hrbXp5ZWRrd3VhZmZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwNjY4MjcsImV4cCI6MjA5MDY0MjgyN30.GkMBLXBZr9u34m4uI6ZR-2ZniLZD3RkjropjQw058k4";
