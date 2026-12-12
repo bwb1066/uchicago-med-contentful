@@ -20,7 +20,7 @@ export const getPersona = () => (current ??= read());
 export const getServerPersona = () => "";
 export const subscribePersona = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 
-export function setPersona(key: string, source: "demo" | "url") {
+export function setPersona(key: string, source: "demo" | "url" | "chat") {
   const next = key === "general" ? "" : key;
   if (next === getPersona()) return;
   current = next;
@@ -34,4 +34,25 @@ export function setPersona(key: string, source: "demo" | "url") {
   track("personaSelect", { persona: next || "general", source });
   // Visit alerts (VisitBeacon) report this as a block event.
   document.dispatchEvent(new CustomEvent("beacon:event", { detail: { label: `Persona: ${next || "general"}` } }));
+}
+
+// Topic words per persona key, for reading intent from a Brand Chat answer.
+const INTENT: Record<string, RegExp> = {
+  cancer: /\b(cancers?|oncolog\w*|lymphomas?|leukemias?|myelomas?|tumou?rs?|hematolog\w*|chemotherapy|radiation therapy|bone marrow)\b/gi,
+  heart: /\b(heart|cardio\w*|cardiac|arrhythmias?|valve)\b/gi,
+  expecting: /\b(pregnan\w*|prenatal|obstetric\w*|childbirth|labor and delivery|maternity|birthing)\b/gi,
+};
+
+/**
+ * The persona a chat answer points to: the assistant's reply plus the pages it recommended
+ * (never the visitor's own words). Needs at least two topic words; most matches wins.
+ */
+export function personaFromChat(texts: string[]) {
+  const all = texts.join(" ");
+  let best = "", count = 1;
+  for (const [key, re] of Object.entries(INTENT)) {
+    const n = all.match(re)?.length || 0;
+    if (n > count) { best = key; count = n; }
+  }
+  return best;
 }

@@ -7,10 +7,10 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { configureTracking, pageType, track } from "@/lib/tracking";
-import { getPersona, setPersona } from "@/lib/persona";
+import { getPersona, personaFromChat, setPersona } from "@/lib/persona";
 import { configureBraze } from "@/lib/braze";
 
-type ConciergeDetail = { role?: string; recommendations?: { url?: string; title?: string }[] };
+type ConciergeDetail = { role?: string; text?: string; recommendations?: { url?: string; title?: string; reason?: string }[] };
 
 type BrazeConfig = { apiKey?: string; endpoint?: string; placement?: string };
 
@@ -41,6 +41,12 @@ export default function Tracking({ site, beaconUrl, braze = {} }: { site: string
       const d = (e as CustomEvent<ConciergeDetail>).detail || {};
       const recs = (d.recommendations || []).map((r) => r.url || r.title).filter(Boolean);
       track("conciergeTurn", { role: d.role, recommendationCount: recs.length, recommendations: recs.slice(0, 5).join(" | ") });
+      // A general visitor whose answer is about cancer, heart care or pregnancy moves into that
+      // persona (only the persona key is tracked). A persona picked in ?demo is never overridden.
+      if (d.role === "assistant" && !getPersona()) {
+        const inferred = personaFromChat([d.text || "", ...(d.recommendations || []).flatMap((r) => [r.url || "", r.title || "", r.reason || ""])]);
+        if (inferred) setPersona(inferred, "chat");
+      }
     };
     document.addEventListener("brand-chat:message", onTurn);
     return () => document.removeEventListener("brand-chat:message", onTurn);
