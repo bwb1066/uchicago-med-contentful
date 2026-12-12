@@ -22,7 +22,7 @@ export const EVENTS = {
   formSubmit: { label: "Form submit", description: "Submission form sent (form id only, never the fields)",
     fields: { formId: "Text" } },
   conciergeOpen: { label: "Concierge open", description: "Brand Chat opened", fields: {} },
-  conciergeTurn: { label: "Concierge turn", description: "Concierge chat turn (role + recommended pages, never the chat text)",
+  conciergeTurn: { label: "Concierge turn", description: "Concierge chat turn (role + recommended pages)",
     fields: { role: "Text", recommendationCount: "Number", recommendations: "Text" } },
   personaSelect: { label: "Persona select", description: "Demo persona switched (?demo panel or ?persona= link)",
     fields: { persona: "Text", source: "Text" } },
