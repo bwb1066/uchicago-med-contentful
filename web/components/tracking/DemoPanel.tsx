@@ -98,7 +98,7 @@ export default function DemoPanel({ personas = [] }: { personas?: PersonaOption[
             ))}
           </ol>
           <h4 className="sf-demo-heading">Braze</h4>
-          <p className={`sf-demo-state ${brazeState}`}>{BRAZE_LABEL[brazeState]}</p>
+          {brazeState !== "simulated" && <p className={`sf-demo-state ${brazeState}`}>{BRAZE_LABEL[brazeState]}</p>}
           {brazeState === "ready" && !placement && <p className="muted">No Banner placement in Site settings: &ldquo;Recommended for you&rdquo; follows the persona.</p>}
           {brazeState === "simulated" && (() => {
             const stats = getSimStats();
