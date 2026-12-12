@@ -310,7 +310,7 @@ const PERSONAS = [
     actions: [
       step('cancer-care', 'Cancer care at UChicago Medicine', 'Learn about cancer types, treatments and clinical trials.', 'Explore cancer care', '/cancer'),
       step('cancer-doctor', 'Find an oncologist', 'Search hematology and oncology specialists by location and availability.', 'Search oncologists', '/find-a-physician?specialty=hematology-and-oncology'),
-      step('cancer-gyn', 'Gynecologic cancers', 'Specialized care for ovarian, uterine, cervical and other gynecologic cancers.', 'Learn more', '/cancer/types-treatments/gynecologic-cancers'),
+      step('cancer-gyn', 'Gynecologic cancers', 'Specialized care for ovarian, uterine, cervical and other gynecologic cancers.', 'Learn about gynecologic cancers', '/cancer/types-treatments/gynecologic-cancers'),
     ],
     physicians: ['irene-ma', 'may-chen', 'alexandra-noveihed', 'gary-altwerger'],
     locations: ['uchicago-medicine-comprehensive-cancer-center-', 'uchicago-medicine-adventhealth-hinsdale-cancer', 'uchicago-medicine-cancer-care-at-silver-cross-'],
