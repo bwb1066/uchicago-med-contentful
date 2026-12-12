@@ -22,7 +22,6 @@ export default function PersonaPanels({ title, personas, panels }: Props) {
 
   const keyList = keys.join(",");
   useEffect(() => registerSpotlights(keyList.split(",")), [keyList]);
-  const simulated = byBraze && "simulated" in pick! && !!pick.simulated;
   const bannerId = byBraze ? pick!.bannerId : "";
   useEffect(() => { if (bannerId) logPickImpression(); }, [bannerId]);
 
@@ -33,7 +32,6 @@ export default function PersonaPanels({ title, personas, panels }: Props) {
           <p className="persona-eyebrow">
             {title}
             {active && active.key !== "general" && <span className="persona-chip">For: {active.label}</span>}
-            {byBraze && <span className="persona-chip braze">Picked by Braze{simulated ? " · simulated" : ""}</span>}
           </p>
         )}
         {panels.map((panel, j) => (
