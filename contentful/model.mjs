@@ -68,6 +68,11 @@ export const CONTENT_TYPES = [
       symbol('conciergeSiteKey', 'Brand Chat site key'),
       // Data Cloud > Websites & Mobile Apps > connector > Integration Guide. Empty = tracking off (?demo still shows events).
       symbol('salesforceBeaconUrl', 'Salesforce Interactions SDK beacon URL', { regexp: '^https://\\S+\\.js$' }),
+      // Braze > Settings > App Settings > (web app). Empty API key or endpoint = Braze off (?demo still shows calls).
+      symbol('brazeApiKey', 'Braze Web SDK API key'),
+      symbol('brazeSdkEndpoint', 'Braze SDK endpoint', { regexp: '^sdk\\.[a-z0-9-]+\\.braze\\.(com|eu)$' }),
+      // Braze > Settings > Banners Placements. A campaign there sets the `spotlight` property to a persona key.
+      symbol('brazeBannerPlacement', 'Braze Banner placement ID ("Recommended for you")'),
     ],
   },
   {

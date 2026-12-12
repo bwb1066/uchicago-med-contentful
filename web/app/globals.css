@@ -410,6 +410,11 @@ label { font-weight: 500; display: block; margin-bottom: 4px; }
 .sf-demo summary { cursor: pointer; }
 .sf-demo-status { font-size: .75rem; padding: 1px 6px; border-radius: 4px; background: var(--gray-100); }
 .sf-demo-status.sent { background: #e3f3e6; }
+.sf-demo-status.simulated, .sf-demo-state.simulated { background: #efe9fb; }
+.sf-demo-sim { margin: 0 0 10px; }
+.sf-demo-sim table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; }
+.sf-demo-sim th, .sf-demo-sim td { text-align: left; padding: 2px 4px; border-bottom: 1px solid var(--gray-100); font-weight: 400; }
+.sf-demo-sim button { font-size: .75rem; padding: 3px 8px; }
 .sf-demo-status.queued { background: #fff4d6; }
 .sf-demo pre { margin: 6px 0 0; padding: 8px; background: var(--gray-50); border-radius: 4px; overflow: auto; font-size: .78rem; }
 .sf-demo .muted { margin: 4px 0; }
@@ -429,6 +434,7 @@ label { font-weight: 500; display: block; margin-bottom: 4px; }
 .persona-spotlight { background: var(--gray-50); }
 .persona-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 8px; font-size: .8rem; font-weight: 700;
   letter-spacing: .08em; text-transform: uppercase; color: var(--maroon); }
+.persona-chip.braze { background: #1d1d4f; }
 .persona-chip { font-size: .75rem; letter-spacing: 0; text-transform: none; color: #fff; background: var(--maroon); padding: 2px 10px; border-radius: 999px; }
 .persona-panel:not([hidden]) { animation: persona-in .35s ease; }
 @keyframes persona-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

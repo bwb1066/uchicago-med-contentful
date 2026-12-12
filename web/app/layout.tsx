@@ -30,7 +30,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         {settings && <Header settings={settings} />}
         <main id="main">{children}</main>
         {settings && <Footer settings={settings} />}
-        <Suspense><Tracking site={SITE_HOST} beaconUrl={settings?.fields.salesforceBeaconUrl} /></Suspense>
+        <Suspense>
+          <Tracking
+            site={SITE_HOST} beaconUrl={settings?.fields.salesforceBeaconUrl}
+            braze={{ apiKey: settings?.fields.brazeApiKey, endpoint: settings?.fields.brazeSdkEndpoint, placement: settings?.fields.brazeBannerPlacement }}
+          />
+        </Suspense>
         <Suspense><VisitBeacon host={SITE_HOST} /></Suspense>
         <DemoPanel personas={personas} />
         {settings?.fields.conciergeSiteKey && <ConciergeBubble siteKey={settings.fields.conciergeSiteKey} siteName={settings.fields.siteName} />}
