@@ -3,6 +3,7 @@
 // in-memory log so the ?demo panel shows exactly what would be sent.
 // Client-only (call from effects / event handlers). Every event also goes to Braze (lib/braze.ts).
 import { brazeTrack } from "./braze";
+import { broadcast } from "./demo-bus";
 
 /**
  * Every event this site sends and its fields: the single source for both track() and the
@@ -119,6 +120,7 @@ export function track(eventType: EventType, fields: TrackFields = {}) {
   if (sdk === "ready") send(e);
   brazeTrack(eventType, clean);
   log.push(e);
+  broadcast("sf", e);
   if (log.length > 200) log.shift();
   notify();
 }

@@ -7,6 +7,7 @@
 // ?braze=on simulates the Banner campaign (lib/braze-sim.ts), clearly labeled. Client-only.
 import type { Banner, BannersEvent } from "@braze/web-sdk";
 import { countSim, simDecide, simRequested, SIM_PLACEMENT } from "./braze-sim";
+import { broadcast } from "./demo-bus";
 
 type Braze = typeof import("@braze/web-sdk");
 export type BrazeState = "off" | "loading" | "ready" | "simulated" | "opted-out" | "error";
@@ -44,10 +45,12 @@ export const getBrazePick = () => (pending ? null : pick);
 export const getPlacement = () => placement;
 
 function record(kind: BrazeCall["kind"], name: string, detail: object, sent: boolean) {
-  log.push({
+  const call: BrazeCall = {
     id: nextId++, at: new Date().toISOString(), kind, name, detail,
     status: state === "opted-out" ? "opted-out" : state === "simulated" ? "simulated" : sent ? "sent" : "captured",
-  });
+  };
+  log.push(call);
+  broadcast("braze", call);
   if (log.length > 200) log.shift();
   notify();
 }

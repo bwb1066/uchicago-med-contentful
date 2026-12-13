@@ -415,6 +415,7 @@ label { font-weight: 500; display: block; margin-bottom: 4px; }
 .sf-demo-sim table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; }
 .sf-demo-sim th, .sf-demo-sim td { text-align: left; padding: 2px 4px; border-bottom: 1px solid var(--gray-100); font-weight: 400; }
 .sf-demo-sim button { font-size: .75rem; padding: 3px 8px; }
+.sf-demo-status.tab { background: #1d1d4f; color: #fff; margin-right: 4px; }
 .sf-demo-status.queued { background: #fff4d6; }
 .sf-demo pre { margin: 6px 0 0; padding: 8px; background: var(--gray-50); border-radius: 4px; overflow: auto; font-size: .78rem; }
 .sf-demo .muted { margin: 4px 0; }

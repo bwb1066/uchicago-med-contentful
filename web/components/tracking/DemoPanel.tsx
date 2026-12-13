@@ -5,9 +5,10 @@
 // the SDK is configured, and the same for Braze (custom events, the persona attribute and each
 // Banner decision). ?demo turns it on for the session, ?demo=off hides it.
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { EVENTS, getLog, getSdkState, getVersion, subscribe, type SdkState } from "@/lib/tracking";
+import { EVENTS, getLog, getSdkState, getVersion, subscribe, type SdkState, type TrackedEvent } from "@/lib/tracking";
+import { getRemote, getRemoteVersion, subscribeRemote, type RemoteEntry } from "@/lib/demo-bus";
 import { getPersona, getServerPersona, setPersona, subscribePersona } from "@/lib/persona";
-import { getBrazeLog, getBrazeState, getBrazeVersion, getPlacement, notifyBraze, subscribeBraze, type BrazeState } from "@/lib/braze";
+import { getBrazeLog, getBrazeState, getBrazeVersion, getPlacement, notifyBraze, subscribeBraze, type BrazeCall, type BrazeState } from "@/lib/braze";
 import { getSimStats, resetSimStats } from "@/lib/braze-sim";
 import type { PersonaOption } from "@/lib/types";
 
@@ -28,6 +29,15 @@ const BRAZE_LABEL: Record<BrazeState, string> = {
   "opted-out": "Visitor opted out (Global Privacy Control): nothing is sent",
   error: "Braze SDK failed to start: calls are captured here only",
 };
+
+/** This tab's entries plus other tabs' (newest first), each with the other tab's persona or null. */
+function merge<T extends { id: number; at: string }>(local: T[], remote: RemoteEntry[], kind: RemoteEntry["kind"]) {
+  const rows = [
+    ...local.map((e) => ({ key: `l${e.id}`, e, from: null as RemoteEntry | null })),
+    ...remote.filter((r) => r.kind === kind).map((r) => ({ key: `r${r.tab}-${(r.entry as T).id}`, e: r.entry as T, from: r })),
+  ];
+  return rows.sort((a, b) => b.e.at.localeCompare(a.e.at));
+}
 
 function useDemoFlag() {
   const [on, setOn] = useState(false);
@@ -50,6 +60,7 @@ export default function DemoPanel({ personas = [] }: { personas?: PersonaOption[
   const [open, setOpen] = useState(true);
   const version = useSyncExternalStore(subscribe, getVersion, () => 0);
   const brazeVersion = useSyncExternalStore(subscribeBraze, getBrazeVersion, () => 0);
+  const remoteVersion = useSyncExternalStore(subscribeRemote, getRemoteVersion, () => 0);
   const persona = useSyncExternalStore(subscribePersona, getPersona, getServerPersona) || "general";
   if (!on) return null;
   const activeLabel = personas.find((p) => p.key === persona)?.label;
@@ -58,10 +69,14 @@ export default function DemoPanel({ personas = [] }: { personas?: PersonaOption[
   const brazeLog = getBrazeLog();
   const brazeState = getBrazeState();
   const placement = getPlacement();
+  const remote = getRemote();
+  const tabBadge = (from: RemoteEntry | null) => from && (
+    <span className="sf-demo-status tab">{personas.find((p) => p.key === from.persona)?.label || from.persona} tab</span>
+  );
   return (
-    <aside className={`sf-demo ${open ? "open" : ""}`} aria-label="Tracking inspector" data-version={`${version}.${brazeVersion}`}>
+    <aside className={`sf-demo ${open ? "open" : ""}`} aria-label="Tracking inspector" data-version={`${version}.${brazeVersion}.${remoteVersion}`}>
       <button type="button" className="sf-demo-toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
-        Demo{activeLabel && persona !== "general" ? ` · ${activeLabel}` : ""} <span className="sf-demo-count">{log.length} events</span>
+        Demo{activeLabel && persona !== "general" ? ` · ${activeLabel}` : ""} <span className="sf-demo-count">{log.length + remote.filter((r) => r.kind === "sf").length} events</span>
       </button>
       {open && (
         <div className="sf-demo-body">
@@ -80,13 +95,13 @@ export default function DemoPanel({ personas = [] }: { personas?: PersonaOption[
           )}
           <h4 className="sf-demo-heading">Data Cloud events</h4>
           <p className={`sf-demo-state ${state}`}>{STATE_LABEL[state]}</p>
-          {log.length === 0 && <p className="muted">No events yet.</p>}
+          {log.length === 0 && remote.length === 0 && <p className="muted">No events yet. Events from other tabs of this site (e.g. an AI agent&rsquo;s) show here too.</p>}
           <ol reversed>
-            {[...log].reverse().map((e) => (
-              <li key={e.id}>
+            {merge<TrackedEvent>(log, remote, "sf").map(({ key, e, from }) => (
+              <li key={key}>
                 <details>
                   <summary>
-                    <strong>{e.eventType}</strong> <span className={`sf-demo-status ${e.status}`}>{e.status}</span>
+                    <strong>{e.eventType}</strong> {tabBadge(from)}<span className={`sf-demo-status ${e.status}`}>{e.status}</span>
                     {e.undeclared.length > 0 && <span className="sf-demo-status warn">schema</span>}
                     <span className="muted"> {e.at.slice(11, 19)}</span>
                   </summary>
@@ -123,13 +138,13 @@ export default function DemoPanel({ personas = [] }: { personas?: PersonaOption[
               </div>
             );
           })()}
-          {brazeLog.length === 0 && <p className="muted">No Braze calls yet (page views are not sent to Braze).</p>}
+          {brazeLog.length === 0 && !remote.some((r) => r.kind === "braze") && <p className="muted">No Braze calls yet (page views are not sent to Braze).</p>}
           <ol reversed>
-            {[...brazeLog].reverse().map((c) => (
-              <li key={c.id}>
+            {merge<BrazeCall>(brazeLog, remote, "braze").map(({ key, e: c, from }) => (
+              <li key={key}>
                 <details>
                   <summary>
-                    <strong>{c.kind === "event" ? c.name : c.kind === "attribute" ? `attribute ${c.name}` : `banner ${c.name}`}</strong>{" "}
+                    <strong>{c.kind === "event" ? c.name : c.kind === "attribute" ? `attribute ${c.name}` : `banner ${c.name}`}</strong>{" "}{tabBadge(from)}
                     <span className={`sf-demo-status ${c.status}`}>{c.status}</span>
                     <span className="muted"> {c.at.slice(11, 19)}</span>
                   </summary>
