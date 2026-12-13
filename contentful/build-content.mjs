@@ -339,6 +339,19 @@ const PERSONAS = [
     physicians: ['andrew-putnam', 'jay-shah', 'kathleen-drinan', 'manar-jbara'],
     locations: ['uchicago-medicine-center-for-care-and-discover', 'uchicago-medicine-at-methodist-hospital-merril', 'uchicago-medicine-at-prairie-heart-institute'],
   },
+  {
+    // An AI assistant browsing for someone. Set automatically for automated browsers (Tracking.tsx) or with ?persona=agent.
+    key: 'agent', label: 'Personal Agent', note: 'An AI assistant finding care for someone',
+    headline: 'Ready for your personal AI agent',
+    intro: 'Ask your AI assistant to find care for you. It can search our doctors and locations, compare options and come back with a doctor you can book, using the same information you see here.',
+    actions: [
+      step('agent-skill', 'Give your agent our find-care skill', 'Instructions an AI agent can follow to search doctors and locations by specialty, condition, city or ZIP.', 'Get the find-care skill', '/skills/find-care/SKILL.md'),
+      step('agent-markdown', 'Every page, agent-readable', 'Add .md to any page address for a clean Markdown version, or start from the site index for AI agents.', 'Open the agent index', '/llms.txt'),
+      step('agent-book', 'Doctors your agent can book online', 'Filter to doctors who offer online scheduling, so your agent can take you straight to booking.', 'Search online scheduling', '/find-a-physician?online=on'),
+    ],
+    physicians: ['mariam-mirza', 'kari-tyler', 'kathleen-drinan', 'jessica-long'],
+    locations: ['uchicago-medicine-center-for-care-and-discover', 'uchicago-medicine-river-east', 'uchicago-medicine-south-loop'],
+  },
 ];
 const personaSpotlight = entry('personaSpotlight', 'persona-spotlight-home', {
   title: 'Recommended for you',

@@ -20,7 +20,7 @@ export const getPersona = () => (current ??= read());
 export const getServerPersona = () => "";
 export const subscribePersona = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
 
-export function setPersona(key: string, source: "demo" | "url" | "chat") {
+export function setPersona(key: string, source: "demo" | "url" | "chat" | "agent") {
   const next = key === "general" ? "" : key;
   if (next === getPersona()) return;
   current = next;
@@ -55,4 +55,10 @@ export function personaFromChat(texts: string[]) {
     if (n > count) { best = key; count = n; }
   }
   return best;
+}
+
+/** An automated browser (WebDriver/CDP automation flag) or an AI agent's user agent. */
+export function isAgentBrowser() {
+  return navigator.webdriver === true
+    || /\b(ChatGPT|Claude|Anthropic|Perplexity|OAI-\w+|GPTBot|Operator|HeadlessChrome)\b/i.test(navigator.userAgent);
 }

@@ -7,7 +7,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { configureTracking, pageType, track } from "@/lib/tracking";
-import { getPersona, personaFromChat, setPersona } from "@/lib/persona";
+import { getPersona, isAgentBrowser, personaFromChat, setPersona } from "@/lib/persona";
 import { configureBraze } from "@/lib/braze";
 
 type ConciergeDetail = { role?: string; text?: string; recommendations?: { url?: string; title?: string; reason?: string }[] };
@@ -33,6 +33,8 @@ export default function Tracking({ site, beaconUrl, braze = {} }: { site: string
 
   useEffect(() => {
     if (personaParam) setPersona(personaParam, "url");
+    // A general visitor driven by an AI agent / automated browser becomes the Personal Agent persona.
+    else if (!getPersona() && isAgentBrowser()) setPersona("agent", "agent");
   }, [personaParam]);
 
   useEffect(() => {

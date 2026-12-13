@@ -31401,6 +31401,111 @@
   }
  },
  {
+  "id": "card-persona-agent-skill",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Give your agent our find-care skill"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Instructions an AI agent can follow to search doctors and locations by specialty, condition, city or ZIP.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Get the find-care skill"
+   },
+   "linkUrl": {
+    "en-US": "/skills/find-care/SKILL.md"
+   }
+  }
+ },
+ {
+  "id": "card-persona-agent-markdown",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Every page, agent-readable"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Add .md to any page address for a clean Markdown version, or start from the site index for AI agents.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Open the agent index"
+   },
+   "linkUrl": {
+    "en-US": "/llms.txt"
+   }
+  }
+ },
+ {
+  "id": "card-persona-agent-book",
+  "contentType": "card",
+  "fields": {
+   "heading": {
+    "en-US": "Doctors your agent can book online"
+   },
+   "body": {
+    "en-US": {
+     "nodeType": "document",
+     "data": {},
+     "content": [
+      {
+       "nodeType": "paragraph",
+       "data": {},
+       "content": [
+        {
+         "nodeType": "text",
+         "value": "Filter to doctors who offer online scheduling, so your agent can take you straight to booking.",
+         "marks": [],
+         "data": {}
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "linkLabel": {
+    "en-US": "Search online scheduling"
+   },
+   "linkUrl": {
+    "en-US": "/find-a-physician?online=on"
+   }
+  }
+ },
+ {
   "id": "persona-general",
   "contentType": "persona",
   "fields": {
@@ -31916,6 +32021,109 @@
   }
  },
  {
+  "id": "persona-agent",
+  "contentType": "persona",
+  "fields": {
+   "key": {
+    "en-US": "agent"
+   },
+   "label": {
+    "en-US": "Personal Agent"
+   },
+   "note": {
+    "en-US": "An AI assistant finding care for someone"
+   },
+   "headline": {
+    "en-US": "Ready for your personal AI agent"
+   },
+   "intro": {
+    "en-US": "Ask your AI assistant to find care for you. It can search our doctors and locations, compare options and come back with a doctor you can book, using the same information you see here."
+   },
+   "actions": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-agent-skill"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-agent-markdown"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "card-persona-agent-book"
+      }
+     }
+    ]
+   },
+   "physicians": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-mariam-mirza"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-kari-tyler"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-kathleen-drinan"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "phys-jessica-long"
+      }
+     }
+    ]
+   },
+   "locations": {
+    "en-US": [
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-center-for-care-and-discovery-hyde-park"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-river-east"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "loc-uchicago-medicine-south-loop"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
   "id": "persona-spotlight-home",
   "contentType": "personaSpotlight",
   "fields": {
@@ -31957,6 +32165,13 @@
        "type": "Link",
        "linkType": "Entry",
        "id": "persona-heart"
+      }
+     },
+     {
+      "sys": {
+       "type": "Link",
+       "linkType": "Entry",
+       "id": "persona-agent"
       }
      }
     ]
