@@ -36,7 +36,7 @@ export type Section =
 
 export type Page = Entry<{ title: string; slug: string; seoTitle?: string; seoDescription?: string; ogImage?: Asset; sections?: Section[] }>;
 
-export type Specialty = Entry<{ name: string; slug: string; serviceUrl?: string; featured?: boolean }>;
+export type Specialty = Entry<{ name: string; slug: string; serviceUrl?: string; featured?: boolean; conditions?: string[] }>;
 
 export type Location = Entry<{
   name: string; slug: string; summary?: string; image?: Asset; gallery?: Asset[]; locationTypes?: string[]; services?: Specialty[];

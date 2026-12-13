@@ -187,6 +187,7 @@ async function directoryMd(f: DirectoryFields, params: SearchParams) {
     `## Search parameters\n\nAdd query parameters to this URL (${md(base)}?…) or to ${SITE_URL}${base}:\n\n${filterDocs.join("\n")}`,
     `## Results\n\n${results.total} ${isDocs ? "doctors" : "locations"}${active.length ? ` matching ${active.join(", ")}` : ""}${pages > 1 ? ` — page ${results.page} of ${pages}` : ""}.`,
     results.nearNote,
+    "matchNote" in results && results.matchNote,
     isDocs ? (results.items as Physician[]).map(physicianLine).join("\n") : (results.items as Location[]).map(locationLine).join("\n"),
     pages > 1 && [results.page > 1 && `[Previous page](${pageLink(results.page - 1)})`, results.page < pages && `[Next page](${pageLink(results.page + 1)})`].filter(Boolean).join(" · "),
   );

@@ -255,6 +255,8 @@ export const CONTENT_TYPES = [
       slug(),
       symbol('serviceUrl', 'Service page URL', { widget: 'urlEditor' }),
       bool('featured', 'Featured in search filters'),
+      // Doctor search falls back to this specialty when a search matches no doctor but matches one of these.
+      tags('conditions', 'Conditions treated (search terms)'),
     ],
   },
   {

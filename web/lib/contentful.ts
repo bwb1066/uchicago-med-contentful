@@ -173,7 +173,19 @@ export async function searchPhysicians(p: SearchParams, pageSize = 12) {
     } else nearNote = `We couldn't find "${p.near}", so results aren't filtered by distance.`;
   }
   const res = await entries<Physician>(query);
-  return { ...res, page, pageSize, nearNote };
+  // No doctor matches the words (e.g. "NHL"): show doctors in the specialties whose name or
+  // "Conditions treated" match instead, and say so.
+  if (p.q && !res.total && !p.specialty) {
+    const { items: specs } = await entries<Specialty>({ content_type: "specialty", query: p.q, select: "sys.id,fields.name", limit: 10 });
+    if (specs.length) {
+      const fallback = await entries<Physician>({ ...query, query: undefined, "fields.specialties.sys.id[in]": specs.map((s) => s.sys.id).join(",") });
+      if (fallback.total) {
+        const names = specs.map((s) => s.fields.name).join(", ");
+        return { ...fallback, page, pageSize, nearNote, matchNote: `No doctors matched "${p.q}" directly, so these are doctors in ${names}, the ${specs.length > 1 ? "specialties" : "specialty"} that ${specs.length > 1 ? "treat" : "treats"} it.` };
+      }
+    }
+  }
+  return { ...res, page, pageSize, nearNote, matchNote: undefined as string | undefined };
 }
 
 /** Site search: doctors, locations and specialties matching q (grouped). */

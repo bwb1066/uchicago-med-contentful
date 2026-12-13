@@ -52,6 +52,7 @@ export default async function DirectorySearch({ id, fields: f, searchParams }: {
               {params.near && !results.nearNote ? ` near ${params.near}` : ""}
             </p>
             {results.nearNote && <p className="form-message err">{results.nearNote}</p>}
+            {"matchNote" in results && results.matchNote && <p className="result-note">{results.matchNote}</p>}
             <div className={`results ${isDocs ? "" : "locations"}`}>
               {isDocs
                 ? (results.items as Physician[]).map((p) => <PhysicianCard key={p.sys.id} p={p} />)

@@ -137,6 +137,25 @@ const specialties = new Map(); // slug -> link
 const MENU_SPECIALTIES = new Set(['Family Medicine', 'Internal Medicine', 'Pediatrics', 'Hematology and Oncology (Cancer)',
   'Cardiology (Heart Care)', 'Endocrinology', 'Gastroenterology', 'Neurology', 'Neurosurgery',
   'Obstetrics and Gynecology (OB/GYN)', 'Orthopaedic Surgery', 'Otolaryngology (ENT)', 'Transplant', 'Vascular Surgery', 'Primary Care']);
+// Search terms per specialty slug: a doctor search that matches no doctor falls back to these specialties.
+const CONDITIONS = {
+  'hematology-and-oncology': ['cancer', 'oncologist', 'oncology', 'lymphoma', 'non-Hodgkin lymphoma', "non-Hodgkin's lymphoma", 'NHL', 'Hodgkin lymphoma', 'leukemia', 'myeloma', 'multiple myeloma', 'tumor', 'chemotherapy', 'anemia', 'blood cancer', 'blood disorders', 'sickle cell'],
+  'gynecologic-oncology': ['ovarian cancer', 'uterine cancer', 'cervical cancer', 'endometrial cancer', 'gynecologic cancer'],
+  cardiology: ['heart', 'cardiologist', 'heart attack', 'heart failure', 'AFib', 'atrial fibrillation', 'arrhythmia', 'chest pain', 'high blood pressure', 'hypertension', 'high cholesterol', 'valve disease', 'palpitations'],
+  obgyn: ['pregnancy', 'pregnant', 'prenatal care', 'obstetrician', 'gynecologist', 'OB', 'childbirth', 'menopause', 'birth control', 'Pap smear'],
+  'primary-care': ['checkup', 'physical', 'annual exam', 'family doctor', 'PCP', 'flu', 'vaccines', 'cold'],
+  'family-medicine': ['family doctor', 'checkup', 'physical'],
+  pediatrics: ['child', 'children', 'kids', 'baby', 'newborn', 'pediatrician', 'well-child visit'],
+  endocrinology: ['diabetes', 'thyroid', 'hormones', 'osteoporosis', 'endocrinologist'],
+  gastroenterology: ['colonoscopy', "Crohn's disease", 'colitis', 'IBD', 'IBS', 'acid reflux', 'GERD', 'liver disease', 'stomach pain'],
+  neurology: ['stroke', 'migraine', 'headache', 'epilepsy', 'seizures', 'multiple sclerosis', 'MS', "Parkinson's disease", 'dementia', "Alzheimer's", 'neurologist'],
+  neurosurgery: ['brain tumor', 'spine surgery', 'aneurysm', 'neurosurgeon'],
+  'orthopaedic-surgery': ['knee pain', 'hip replacement', 'knee replacement', 'fracture', 'broken bone', 'ACL', 'shoulder pain', 'sports injury', 'arthritis'],
+  otolaryngology: ['ENT', 'sinus', 'sinusitis', 'hearing loss', 'tonsils', 'ear infection', 'sore throat'],
+  'vascular-surgery': ['varicose veins', 'aneurysm', 'peripheral artery disease', 'PAD', 'blood clots'],
+  transplant: ['kidney transplant', 'liver transplant', 'organ transplant'],
+};
+
 function specialty(tag) {
   const name = val(tag.fields?.['Tag Display Name']) || tag.displayName || tag.name;
   const slug = makeId('x', tag.name).slice(2);
@@ -144,7 +163,7 @@ function specialty(tag) {
   if (!specialties.has(slug)) {
     specialties.set(slug, entry('specialty', makeId('spec', slug), {
       name, slug, serviceUrl: tag.fields?.['Service Link']?.url ? resolveUrl(tag.fields['Service Link'].url) : undefined,
-      featured: MENU_SPECIALTIES.has(name),
+      featured: MENU_SPECIALTIES.has(name), conditions: CONDITIONS[slug],
     }));
   }
   return specialties.get(slug);
